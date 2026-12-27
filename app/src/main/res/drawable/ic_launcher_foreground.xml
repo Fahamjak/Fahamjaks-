@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle shadow card -->
+    <path
+        android:fillColor="#22000000"
+        android:pathData="M31,32h46c3.3,0 6,2.7 6,6v36c0,3.3 -2.7,6 -6,6H31c-3.3,0 -6,-2.7 -6,-6V38c0,-3.3 2.7,-6 6,-6z" />
+    <!-- Academic cap + CBT screen shield centered inside safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28L25,42L54,56L78,44.4V61H83V42L54,28z" />
+    <path
+        android:fillColor="#E6F5EE"
+        android:pathData="M35,51.2V64.5C35,69.8 43.5,74.5 54,74.5C64.5,74.5 73,69.8 73,64.5V51.2L54,60.4L35,51.2z" />
+    <!-- Gold verification checkmark badge -->
+    <path
+        android:fillColor="#F4B400"
+        android:pathData="M67,59C60.9,59 56,63.9 56,70C56,76.1 60.9,81 67,81C73.1,81 78,76.1 78,70C78,63.9 73.1,59 67,59z" />
+    <path
+        android:fillColor="#0B6B43"
+        android:pathData="M64.8,74.8L60.2,70.2L62.1,68.3L64.8,71L71.9,63.9L73.8,65.8L64.8,74.8z" />
+</vector>

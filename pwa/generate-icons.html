@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Generate PWA Icons (192 &amp; 512)</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;background:#f6f8f7;color:#102018}
+    .row{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:16px 0}
+    canvas{border-radius:20px;border:1px solid #cdd8d2;background:#0b6b43}
+    button{min-height:42px;padding:8px 16px;border-radius:8px;border:none;background:#0b6b43;color:#fff;font:inherit;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <h1>Katsina Primary CBT Icon Generator</h1>
+  <p>Generates <code>icon-192.png</code> and <code>icon-512.png</code> using HTML5 Canvas — no external tools needed.</p>
+  <div class="row">
+    <canvas id="c192" width="192" height="192"></canvas>
+    <canvas id="c512" width="256" height="256" style="width:192px;height:192px"></canvas>
+  </div>
+  <div class="row">
+    <button onclick="save(192)">Download icon-192.png</button>
+    <button onclick="save(512)">Download icon-512.png</button>
+  </div>
+  <script>
+    function drawIcon(size) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const ctx = c.getContext("2d");
+      const s = size / 512;
+
+      const g = ctx.createLinearGradient(0, 0, size, size);
+      g.addColorStop(0, "#0e8554");
+      g.addColorStop(0.55, "#0b6b43");
+      g.addColorStop(1, "#064329");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, size, size);
+
+      ctx.fillStyle = "rgba(255,255,255,0.09)";
+      ctx.beginPath(); ctx.arc(420*s, 80*s, 120*s, 0, Math.PI*2); ctx.fill();
+
+      ctx.fillStyle = "rgba(0,0,0,0.1)";
+      ctx.beginPath(); ctx.arc(88*s, 436*s, 136*s, 0, Math.PI*2); ctx.fill();
+
+      // Cap
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.moveTo(256*s, 122*s); ctx.lineTo(106*s, 196*s); ctx.lineTo(256*s, 270*s);
+      ctx.lineTo(380*s, 209*s); ctx.lineTo(380*s, 296*s); ctx.lineTo(406*s, 296*s);
+      ctx.lineTo(406*s, 196*s); ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = "#e6f5ee";
+      ctx.beginPath();
+      ctx.moveTo(162*s, 246*s); ctx.lineTo(162*s, 314*s);
+      ctx.bezierCurveTo(162*s, 342*s, 204*s, 366*s, 256*s, 366*s);
+      ctx.bezierCurveTo(308*s, 366*s, 350*s, 342*s, 350*s, 314*s);
+      ctx.lineTo(350*s, 246*s); ctx.lineTo(256*s, 292*s); ctx.closePath(); ctx.fill();
+
+      // Gold check badge
+      ctx.fillStyle = "#f4b400";
+      ctx.beginPath(); ctx.arc(332*s, 340*s, 56*s, 0, Math.PI*2); ctx.fill();
+
+      ctx.fillStyle = "#0b6b43";
+      ctx.beginPath();
+      ctx.moveTo(318*s, 366*s); ctx.lineTo(293*s, 341*s); ctx.lineTo(304*s, 330*s);
+      ctx.lineTo(318*s, 344*s); ctx.lineTo(359*s, 303*s); ctx.lineTo(370*s, 314*s);
+      ctx.closePath(); ctx.fill();
+      return c;
+    }
+
+    document.getElementById("c192").getContext("2d").drawImage(drawIcon(192), 0, 0);
+    document.getElementById("c512").getContext("2d").drawImage(drawIcon(512), 0, 0, 256, 256);
+
+    function save(size) {
+      const a = document.createElement("a");
+      a.download = `icon-${size}.png`;
+      a.href = drawIcon(size).toDataURL("image/png");
+      a.click();
+    }
+  </script>
+</body>
+</html>

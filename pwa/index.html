@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b6b43">
+<meta name="description" content="100% offline Katsina 1,000 Teachers Primary CBT Practice 2026 web app with 11 subjects and 968 questions.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Katsina CBT">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Katsina Primary CBT (Offline)</title>
+<style>
+:root{
+  --bg:#f6f8f7;--c:#fff;--i:#102018;--m:#55665d;--l:#cdd8d2;
+  --a:#0b6b43;--a2:#0e8554;--a-fg:#fff;--ok:#d9f7e3;--ok-i:#0b5c36;--ok-b:#2e9e6b;
+  --no:#fde0e0;--no-i:#8c1d18;--no-b:#d93025;--f:#fff0bf;--f-i:#735100;--f-b:#d99b00;
+  --sv:#edf2ef;color-scheme:light dark
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#0e1512;--c:#17211c;--i:#e8f1ec;--m:#9db0a6;--l:#33443b;
+    --a:#2e9e6b;--a2:#1f7a51;--a-fg:#042114;--ok:#154a2c;--ok-i:#a7f0c4;--ok-b:#3fbc80;
+    --no:#5a2222;--no-i:#ffb4ab;--no-b:#e57373;--f:#57470f;--f-i:#ffe082;--f-b:#e5b53b;
+    --sv:#202e27
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0 auto;max-width:740px;padding:12px;
+  padding-top:max(12px,env(safe-area-inset-top));
+  padding-bottom:max(20px,env(safe-area-inset-bottom));
+  background:var(--bg);color:var(--i);
+  font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif
+}
+.topbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,var(--a2),var(--a));color:#fff;
+  padding:14px 16px;border-radius:14px;margin-bottom:10px
+}
+.topbar h1{font-size:1.15rem;margin:0;line-height:1.3;flex:1 1 260px}
+.pwa-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:999px;font-size:.82rem;font-weight:700;
+  background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.28)
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:#7ef0a6}
+.badge.off{background:rgba(244,180,0,.28);border-color:rgba(255,224,130,.55)}
+.badge.off .dot{background:#ffe082}
+.install-btn{
+  min-height:38px;padding:5px 12px;border-radius:999px;border:1px solid #fff;
+  background:#fff;color:#0b6b43;font:inherit;font-size:.88rem;font-weight:700;cursor:pointer
+}
+.ios-tip{background:var(--f);color:var(--f-i);border:1px solid var(--f-b);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:.9rem}
+.card{background:var(--c);border:1px solid var(--l);border-radius:12px;padding:14px;margin:10px 0}
+button,select,input[type=number],.file{
+  font:inherit;min-height:44px;padding:6px 12px;border-radius:8px;
+  border:1px solid var(--l);background:var(--c);color:var(--i);cursor:pointer
+}
+button:hover,.file:hover{filter:brightness(.98)}
+.p{background:var(--a);border-color:var(--a);color:#fff;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+label.chk{display:inline-flex;align-items:center;gap:6px;min-height:36px;cursor:pointer}
+.opt{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:start;
+  margin:8px 0;min-height:50px;padding:10px 12px;border-radius:10px;font-weight:500
+}
+.opt .let{
+  flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--sv);color:var(--i);font-size:.85rem;font-weight:700
+}
+.opt.sel{border:2px solid var(--a)}
+.opt.sel .let{background:var(--a);color:#fff}
+.ok{background:var(--ok)!important;color:var(--ok-i)!important;border-color:var(--ok-b)!important}
+.no{background:var(--no)!important;color:var(--no-i)!important;border-color:var(--no-b)!important}
+.fl{background:var(--f)!important;color:var(--f-i)!important;border-color:var(--f-b)!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.grid button{padding:0;font-weight:600;font-size:.9rem}
+.ans{box-shadow:inset 0 -4px var(--a)}
+.cur{outline:3px solid var(--i);outline-offset:-1px}
+.m{color:var(--m);font-size:.9rem}
+#timer{font-weight:700;font-variant-numeric:tabular-nums;padding:2px 8px;border-radius:999px;background:var(--sv)}
+#timer.warn{background:var(--f);color:var(--f-i)}
+#timer.crit{background:var(--no);color:var(--no-i)}
+#score{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tab.sel{background:var(--a);border-color:var(--a);color:#fff}
+.bar-wrap{margin:6px 0}
+.bar-track{height:8px;border-radius:999px;background:var(--sv);overflow:hidden;margin-top:3px}
+.bar-fill{height:100%;border-radius:999px;background:var(--a)}
+.bar-fill.low{background:var(--no-b)}
+.disclaimer{margin-top:14px}
+@media(max-width:480px){
+  body{padding:8px}
+  .topbar{padding:12px}
+  .topbar h1{font-size:1.05rem}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>Katsina 1,000 Teachers: Primary CBT Practice 2026</h1>
+  <div class="pwa-actions">
+    <span id="net" class="badge" role="status" aria-live="polite"><span class="dot"></span><span id="net-txt">Online</span></span>
+    <button id="install" class="install-btn" hidden>Install App</button>
+  </div>
+</header>
+<div id="ios-tip" class="ios-tip" hidden>
+  To install on iPhone/iPad: tap <b>Share</b> in Safari, then choose <b>Add to Home Screen</b>.
+  <button id="ios-close" style="margin-left:8px;min-height:32px;padding:2px 10px">OK</button>
+</div>
+<div class="card row">
+  <select id="subj" aria-label="Subject"></select>
+  <label><input type="number" id="mins" min="5" max="180" value="70" style="width:76px"> min</label>
+  <label class="chk"><input type="checkbox" id="shuf" checked> Shuffle options</label>
+  <label class="chk"><input type="checkbox" id="timed"> Time practice/study</label>
+  <label class="chk"><input type="checkbox" id="fbm" checked> Instant feedback in mocks</label>
+  <label class="chk"><input type="checkbox" id="snd" checked> Sound</label>
+  <button class="p" id="cross">Cross-Subject Mock</button>
+  <button class="p" id="smock">Subject Mock</button>
+  <button id="prac">Practise subject</button>
+  <button id="study">Study / Flashcards</button>
+</div>
+<div id="warn" class="card fl" hidden></div>
+<div id="score" class="card" hidden></div>
+<div id="app"></div>
+<div class="card">
+  <div class="row">
+    <button id="exp">Export JSON</button>
+    <label class="file">Import JSON<input type="file" id="imp" accept=".json" hidden></label>
+    <button id="reset">Reset all</button>
+  </div>
+  <div id="hist" class="m"></div>
+</div>
+<p class="m disclaimer">Practice questions only, not official or past questions. Follow the instructions on your own exam slip. Keys: ← → move, 1–4 answer, F flag.</p>
+<script type="text/plain" id="bank">
+#Basic Technology
+What is the first action if a pupil is receiving an electric shock?|Switch off the power source|Pull the pupil by the hand|Pour water on the wire|Wait for the current to stop|Cut the supply first so the rescuer is not shocked too.
+Which extinguisher suits a fire on live electrical equipment?|Carbon dioxide|Water|Foam|Wet chemical|CO2 does not conduct electricity.
+Which tool scribes a line parallel to the edge of a board?|Marking gauge|Try square|Mallet|Pincers|The stock runs along the edge while the pin marks.
+Which alloy is mainly copper and tin?|Bronze|Brass|Steel|Solder|Brass is copper and zinc.
+In orthographic drawing, hidden edges are shown with|Short dashed lines|Thick continuous lines|Chain lines|Wavy lines|Dashes show features not visible in that view.
+A 2.5 m board drawn at 1:50 measures|5 cm|2 cm|12.5 cm|50 cm|250 cm ÷ 50 = 5 cm.
+Three 6 Ω resistors in parallel give|2 Ω|18 Ω|6 Ω|3 Ω|Equal resistors in parallel: R ÷ n.
+A 12 V supply drives 0.4 A. The resistance is|30 Ω|4.8 Ω|12.4 Ω|3 Ω|R = V ÷ I.
+A 10 cm pulley at 600 rpm drives a 30 cm pulley at|200 rpm|1800 rpm|600 rpm|300 rpm|Speed = 600 × 10 ÷ 30.
+Which tool tests that two faces are at right angles?|Try square|Marking gauge|Divider|Mallet|The blade and stock form 90°.
+Which saw is best for cutting curves in thin wood?|Coping saw|Rip saw|Hacksaw|Tenon saw|Its narrow blade turns easily.
+A hacksaw is mainly used to cut|Metal|Glass|Stone|Cloth|Its fine teeth suit metal.
+Which saw cuts along the grain?|Rip saw|Cross-cut saw|Hacksaw|Coping saw|Rip teeth act like small chisels.
+Which hammer is used to strike wooden-handled chisels?|Mallet|Claw hammer|Sledge hammer|Ball-pein hammer|A mallet protects the handle.
+A jack plane is used to|Smooth and level wood|Bore holes|Measure angles|Cut metal|It removes shavings.
+Which tool bores holes in wood?|Brace and bit|Rasp|Pincers|Spokeshave|The brace turns the bit.
+Which tool holds metal firmly for filing?|Bench vice|Divider|Bradawl|Punch|The jaws clamp the work.
+A centre punch is used to|Mark a point before drilling|Cut sheet metal|Tighten nuts|Join wires|It stops the drill wandering.
+Which tool is used to cut thin sheet metal?|Tin snips|Mallet|Gimlet|Plane|Snips shear the sheet.
+Which tool draws circles on metal?|Spring divider|Try square|Scriber alone|Spirit level|One leg pivots.
+A spirit level checks whether a surface is|Horizontal or vertical|Hard|Smooth|Electrically live|The bubble shows level.
+Which is a ferrous metal?|Cast iron|Copper|Aluminium|Zinc|Ferrous metals contain iron.
+Brass is an alloy of copper and|Zinc|Tin|Lead|Iron|Copper with zinc.
+Coating steel with zinc is called|Galvanising|Annealing|Tempering|Soldering|It resists rust.
+Rusting of iron requires|Water and oxygen|Heat only|Light only|Nitrogen only|Both must be present.
+Which material is a thermoplastic?|Polythene|Bakelite|Melamine|Urea formaldehyde|It softens again on heating.
+Which is a thermosetting plastic?|Bakelite|Nylon|PVC|Polystyrene|It does not remelt.
+Softwood usually comes from|Coniferous trees|Palm fronds|Grasses|Broad-leaved trees only|Examples are pine and fir.
+Plywood layers are glued with grains|At right angles|All parallel|At random|Removed|This adds strength.
+Annealing a metal makes it|Softer|More brittle|Magnetic|Heavier|Heating and slow cooling relieve stress.
+A good electrical conductor is|Copper|Rubber|Dry wood|Glass|Free electrons carry current.
+A good insulator is|Rubber|Silver|Aluminium|Iron|It resists current.
+The unit of electric current is the|Ampere|Volt|Ohm|Watt|Symbol A.
+The unit of electrical power is the|Watt|Coulomb|Ohm|Volt|Symbol W.
+A fuse protects a circuit by|Melting when current is too high|Storing charge|Raising voltage|Lighting up|This breaks the circuit.
+Which instrument measures voltage?|Voltmeter|Ammeter|Ohmmeter|Galvanised gauge|It is connected in parallel.
+An ammeter is connected|In series|In parallel|Across the supply only|To earth only|All current passes through it.
+A 240 V appliance drawing 2 A uses|480 W|120 W|242 W|238 W|P = V × I.
+Resistors of 4 Ω and 5 Ω in series give|9 Ω|1 Ω|20 Ω|2.2 Ω|Series values add.
+The earth wire is commonly coloured|Green and yellow|Brown|Blue|Red only|It gives a safe fault path.
+A dry cell converts|Chemical to electrical energy|Heat to sound|Light to chemical energy|Electrical to nuclear energy|Chemical reactions drive current.
+A transformer changes|Alternating voltage|Mass|DC into wood|Resistance into length|It steps voltage up or down.
+A see-saw is an example of a lever of the|First class|Second class|Third class|Fourth class|The fulcrum is in the middle.
+A wheelbarrow is a lever of the|Second class|First class|Third class|No class|The load is in the middle.
+Sugar tongs are levers of the|Third class|First class|Second class|No class|The effort is in the middle.
+Mechanical advantage equals|Load ÷ effort|Effort ÷ load|Load × effort|Load − effort|It shows force multiplication.
+Lubricating machine parts reduces|Friction|Mass|Voltage|Volume|Less wear and heat result.
+Meshed gears A and B turn|In opposite directions|In the same direction|Not at all|Only vertically|Teeth push the other way.
+A 20-tooth gear drives a 40-tooth gear at what speed ratio?|Half the driver speed|Twice the driver speed|The same speed|Four times the speed|20 ÷ 40 = ½.
+Which line shows a visible outline?|Thick continuous line|Thin dashed line|Chain line|Zigzag line|Outlines are drawn boldly.
+A centre line is drawn as|A thin long-and-short chain|A thick solid line|A wavy line|Dots only|It marks symmetry.
+Which instrument draws 30° and 60° angles directly?|Set square|Compasses alone|French curve|Scale rule|The 30/60 set square.
+An isometric drawing uses receding lines at|30° to the horizontal|45° to the vertical only|90° only|10° to the horizontal|Both sides rise at 30°.
+The radius of a circle 50 mm in diameter is|25 mm|100 mm|50 mm|157 mm|Radius is half the diameter.
+The first-angle plan is placed|Below the front view|Above the front view|Behind the title block|Inside the front view|A first-angle convention.
+PPE for grinding should include|Goggles|Loose scarf|Open sandals|Rings|They protect the eyes from sparks.
+Broken blades should be|Placed in a marked safe container|Left on the bench|Thrown to a friend|Kept in pockets|This prevents cuts.
+Loose clothing near rotating machines is|A hazard|A safety aid|Required|Harmless|It can be caught.
+The first step for a minor heat burn is to|Cool it under clean running water|Apply grease|Burst blisters|Cover with sand|Cooling limits damage.
+Carrying a chisel safely means|Cutting edge pointing down|Edge pointing at others|In a trouser pocket|Tossing it|This reduces injury risk.
+#Pedagogy & Classroom Management
+Which lesson objective is measurable?|Pupils will list three safety rules|Pupils will understand safety|Pupils will know safety|Pupils will appreciate safety|"List" is an observable action.
+The Zone of Proximal Development means tasks a learner can do|With guidance|Entirely alone|Not even with help|Only by memorising|Vygotsky: the gap between independent and assisted performance.
+Bruner's order for teaching a new idea is|Enactive, iconic, symbolic|Symbolic, iconic, enactive|Iconic, symbolic, enactive|Symbolic, enactive, iconic|Do it, picture it, then use symbols.
+A diagnostic test is mainly used to|Find learning gaps before teaching|Award final grades|Rank schools|Punish absentees|It guides planning.
+A mild first response to a pupil who keeps calling out is|A non-verbal cue and moving closer|Sending the pupil home|Public insult|Stopping the lesson for the day|Low-key responses keep the lesson flowing.
+A marking rubric mainly improves|Consistency of scoring|Class size|Attendance|Handwriting speed|Clear criteria reduce scorer differences.
+Half the class misreads a diagram. You should|Reteach using another example|Continue to finish the note|Give detention|Skip the topic|Formative feedback should change teaching.
+The best support for a pupil with low vision is|Large, high-contrast print|A back seat|Longer copying from the board|Oral punishment|It improves access to the same content.
+Continuous assessment is|Assessment spread through the term|One final examination|Only an entrance test|A teacher appraisal|It tracks progress over time.
+#Early Childhood (ECCDE)
+The most suitable main method in early childhood is|Play-based learning|Long lectures|Silent copying|Written examinations|Children learn by exploring and playing.
+Which is a gross motor skill?|Jumping|Threading beads|Holding a pencil|Buttoning a shirt|Gross motor skills use large muscles.
+Phonics teaches children to link|Sounds with letters|Numbers with colours|Songs with drawings|Words with prizes|It supports decoding.
+Blending the sounds /c/ /a/ /t/ produces|cat|act|cut|kite|Blending joins sounds into a word.
+A child discloses abuse. You should|Listen calmly and report to the responsible person|Promise to keep it secret|Question the child repeatedly|Confront the suspect|Safeguarding: listen, record, report; never promise secrecy.
+Piaget's stage for ages about 2 to 7 is|Preoperational|Sensorimotor|Concrete operational|Formal operational|Symbolic play and language grow here.
+Sorting objects by colour mainly builds|Classification|Swimming|Public speaking|Balance|It is an early mathematics skill.
+A safe ECCDE classroom should have|Materials without sharp edges or choking hazards|Exposed sockets|Small coins for infants|Locked exits|Prevent injuries before they happen.
+A developmental milestone is|A skill typically reached around a certain age|A school fee|A term timetable|A type of desk|Milestones guide observation; children vary.
+#Islamic Studies
+How many pillars does Islam have?|Five|Three|Six|Seven|Shahada, Salat, Zakat, Sawm, Hajj.
+How many surahs are in the Qur'an?|114|30|100|120|There are 30 juz' and 114 surahs.
+In Tajwid, Iqlab occurs when nun sakinah or tanwin is followed by|ب|م|و|ق|The nun sound changes to a meem sound with ghunnah.
+Which set lists the letters of Idgham?|ي ر م ل و ن|ء ه ع ح غ خ|ق ط ب ج د|خ ص ض غ ط ق ظ|Remembered as يَرْمُلُونَ.
+The first revealed verses are from Surah|Al-'Alaq|Al-Fatihah|Al-Baqarah|An-Nas|"Iqra'" was revealed in the cave of Hira.
+The Hijra was the Prophet's migration from Makkah to|Madinah|Ta'if|Jerusalem|Abyssinia|It marks the start of the Islamic calendar.
+"Actions are judged by intentions" is narrated from|Umar ibn al-Khattab|Bilal|Khalid ibn al-Walid|Hamza|It opens Sahih al-Bukhari and Nawawi's Forty.
+The daily obligatory prayers total how many rak'ahs?|17|12|15|20|2 + 4 + 4 + 3 + 4.
+Amanah in Akhlaq means|Trustworthiness|Pride|Haste|Envy|Keeping what is entrusted to you.
+How many pillars of Islam are there?|5|6|4|7|Answer as keyed in the source question set.
+How many articles of faith (Iman) are there?|6|4|7|5|Answer as keyed in the source question set.
+The first pillar of Islam is|Shahadah|Hajj|Zakah|Salah|Answer as keyed in the source question set.
+Fasting is obligatory in the month of|Ramadan|Muharram|Shawwal|Rajab|Answer as keyed in the source question set.
+Hajj is performed in the month of|Dhul-Hijjah|Rabi'ul-Awwal|Ramadan|Safar|Answer as keyed in the source question set.
+The first month of the Islamic calendar is|Muharram|Ramadan|Safar|Rajab|Answer as keyed in the source question set.
+The ninth month of the Islamic calendar is|Ramadan|Sha'ban|Shawwal|Rajab|Answer as keyed in the source question set.
+Eid al-Fitr is celebrated on the first day of|Shawwal|Muharram|Dhul-Hijjah|Sha'ban|Answer as keyed in the source question set.
+Eid al-Adha is celebrated on|10th Dhul-Hijjah|1st Shawwal|10th Muharram|12th Rabi'ul-Awwal|Answer as keyed in the source question set.
+The day of Arafah is|9th Dhul-Hijjah|10th Dhul-Hijjah|8th Muharram|27th Ramadan|Answer as keyed in the source question set.
+The Prophet Muhammad (SAW) was born in|Makkah|Jerusalem|Madinah|Ta'if|Answer as keyed in the source question set.
+The mother of the Prophet (SAW) was|Aminah|Fatimah|Halimah|Khadijah|Answer as keyed in the source question set.
+The father of the Prophet (SAW) was|Abdullah|Abbas|Abu Talib|Abdul-Muttalib|Answer as keyed in the source question set.
+The wet nurse of the Prophet (SAW) from Banu Sa'd was|Halimah|Safiyyah|Aminah|Sumayyah|Answer as keyed in the source question set.
+The first wife of the Prophet (SAW) was|Khadijah|Hafsah|Aisha|Zaynab|Answer as keyed in the source question set.
+The first revelation was received in|Cave Hira|Cave Thawr|Mount Arafah|Mount Uhud|Answer as keyed in the source question set.
+The angel who brought revelation is|Jibril|Israfil|Mika'il|Malik|Answer as keyed in the source question set.
+The angel who will blow the trumpet is|Israfil|Ridwan|Jibril|Mika'il|Answer as keyed in the source question set.
+The keeper of Paradise is|Ridwan|Israfil|Malik|Munkar|Answer as keyed in the source question set.
+The keeper of Hell is|Malik|Jibril|Nakir|Ridwan|Answer as keyed in the source question set.
+The first Muezzin in Islam was|Bilal ibn Rabah|Anas ibn Malik|Zayd ibn Harithah|Abu Bakr|Answer as keyed in the source question set.
+The first Caliph was|Abu Bakr|Uthman|Umar|Ali|Answer as keyed in the source question set.
+The second Caliph was|Umar ibn al-Khattab|Ali|Uthman|Abu Bakr|Answer as keyed in the source question set.
+The third Caliph was|Uthman ibn Affan|Umar|Ali|Mu'awiyah|Answer as keyed in the source question set.
+The fourth Caliph was|Ali ibn Abi Talib|Hasan|Uthman|Umar|Answer as keyed in the source question set.
+The migration from Makkah to Madinah is called|Hijrah|Mi'raj|Isra'|Umrah|Answer as keyed in the source question set.
+The first battle in Islam was the Battle of|Badr|Hunayn|Uhud|Khandaq|Answer as keyed in the source question set.
+The Battle of the Trench is also called|Ahzab|Tabuk|Uhud|Badr|Answer as keyed in the source question set.
+The Qur'an has how many chapters?|114|113|100|120|Answer as keyed in the source question set.
+The Qur'an is divided into how many Juz'?|30|60|40|114|Answer as keyed in the source question set.
+The first chapter of the Qur'an is|Al-Fatihah|Al-Baqarah|An-Nas|Al-Alaq|Answer as keyed in the source question set.
+The longest Surah is|Al-Baqarah|Al-A'raf|An-Nisa'|Ali-Imran|Answer as keyed in the source question set.
+The shortest Surah is|Al-Kawthar|Al-Ikhlas|Al-Asr|An-Nasr|Answer as keyed in the source question set.
+The first revealed verses are in Surah|Al-Alaq|Al-Fatihah|Al-Baqarah|Al-Muddaththir|Answer as keyed in the source question set.
+Which Surah does not begin with Basmalah?|At-Tawbah|An-Naml|Al-Anfal|Yunus|Answer as keyed in the source question set.
+In which Surah does Basmalah occur twice?|An-Naml|At-Tawbah|Hud|Maryam|Answer as keyed in the source question set.
+Ayatul Kursiyy is found in Surah|Al-Baqarah|Al-Kahf|Yasin|Ali-Imran|Answer as keyed in the source question set.
+The book revealed to Prophet Musa is|Tawrat|Injil|Zabur|Suhuf of Ibrahim|Answer as keyed in the source question set.
+The book revealed to Prophet Dawud is|Zabur|Tawrat|Qur'an|Injil|Answer as keyed in the source question set.
+The book revealed to Prophet Isa is|Injil|Zabur|Furqan|Tawrat|Answer as keyed in the source question set.
+Which prophet built the Ark?|Nuh|Lut|Hud|Salih|Answer as keyed in the source question set.
+Which prophet was swallowed by a big fish?|Yunus|Yusuf|Ayyub|Ilyas|Answer as keyed in the source question set.
+Which prophet is known for great patience in illness?|Ayyub|Yahya|Idris|Harun|Answer as keyed in the source question set.
+Which prophet built the Ka'abah with his son Isma'il?|Ibrahim|Ishaq|Adam|Musa|Answer as keyed in the source question set.
+The she-camel was a sign given to Prophet|Salih|Hud|Lut|Shu'aib|Answer as keyed in the source question set.
+Prophet Hud was sent to the people of|'Ad|Madyan|Thamud|Sodom|Answer as keyed in the source question set.
+The number of Rak'ahs in Fajr prayer is|2|4|1|3|Answer as keyed in the source question set.
+The number of Rak'ahs in Maghrib prayer is|3|4|2|5|Answer as keyed in the source question set.
+The number of Rak'ahs in Zuhr prayer is|4|3|6|2|Answer as keyed in the source question set.
+The total obligatory Rak'ahs in a day is|17|19|20|15|Answer as keyed in the source question set.
+Dry ablution is called|Tayammum|Wudu'|Istinja'|Ghusl|Answer as keyed in the source question set.
+The ritual bath is called|Ghusl|Istijmar|Wudu'|Tayammum|Answer as keyed in the source question set.
+The direction Muslims face in prayer is called|Qiblah|Mimbar al-Haram|Mihrab|Minbar|Answer as keyed in the source question set.
+The pulpit from which the Khutbah is given is the|Minbar|Minaret|Qiblah|Mihrab|Answer as keyed in the source question set.
+Walking between Safa and Marwah is called|Sa'y|Tawaf|Wuquf|Rami|Answer as keyed in the source question set.
+Going round the Ka'abah is called|Tawaf|Sa'y|Ihram|Wuquf|Answer as keyed in the source question set.
+Tawaf consists of how many circuits?|7|3|5|9|Answer as keyed in the source question set.
+Zakatul-Fitr is paid|before the Eid prayer|after Hajj|on Arafah|in Muharram|Answer as keyed in the source question set.
+The minimum amount on which Zakah is due is called|Nisab|Waqf|Sadaq|Jizyah|Answer as keyed in the source question set.
+The rate of Zakah on money is|2.5%|10%|20%|5%|Answer as keyed in the source question set.
+The bride's marriage gift from the husband is|Mahr|Nafaqah|Kaffarah|Waqf|Answer as keyed in the source question set.
+The waiting period of a divorced or widowed woman is|'Iddah|Ila'|Zihar|Khul'|Answer as keyed in the source question set.
+Divorce initiated by the wife with compensation is|Khul'|Li'an|Ila'|Talaq|Answer as keyed in the source question set.
+Hadith refers to the|sayings, actions and approvals of the Prophet|books of history only|verses of the Qur'an|poems of the Arabs|Answer as keyed in the source question set.
+The chain of narrators of a Hadith is called|Isnad|Matn|Tafsir|Sharh|Answer as keyed in the source question set.
+The text of a Hadith is called|Matn|Isnad|Sanad|Rawi|Answer as keyed in the source question set.
+The compiler of Al-Muwatta' is|Imam Malik|Imam Bukhari|Imam Muslim|Abu Dawud|Answer as keyed in the source question set.
+Belief in the Oneness of Allah is called|Tawhid|Shirk|Kufr|Nifaq|Answer as keyed in the source question set.
+Associating partners with Allah is|Shirk|Tawhid|Taqwa|Ihsan|Answer as keyed in the source question set.
+Hypocrisy in Islam is called|Nifaq|Riya'|Ghibah|Fisq|Answer as keyed in the source question set.
+Backbiting is called|Ghibah|Hasad|Buhtan|Namimah|Answer as keyed in the source question set.
+Envy is called|Hasad|Ghadab|Kibr|Riya'|Answer as keyed in the source question set.
+The Night of Power is called|Laylatul-Qadr|Laylatul-Bara'ah|Laylatul-Isra'|Yawmul-Jumu'ah|Answer as keyed in the source question set.
+What is the number of Surah An-Nahl in the Mushaf?|16|18|15|17|Answer as keyed in the source question set.
+What is the number of Surah Yusuf in the Mushaf?|12|13|14|11|Answer as keyed in the source question set.
+What is the number of Surah Ali-Imran in the Mushaf?|3|2|4|5|Answer as keyed in the source question set.
+What is the number of Surah Al-Fatihah in the Mushaf?|1|4|3|2|Answer as keyed in the source question set.
+What is the number of Surah Al-A'raf in the Mushaf?|7|8|6|9|Answer as keyed in the source question set.
+What is the number of Surah Al-Ma'idah in the Mushaf?|5|7|4|6|Answer as keyed in the source question set.
+What is the number of Surah Maryam in the Mushaf?|19|20|21|18|Answer as keyed in the source question set.
+What is the number of Surah Al-Kafirun in the Mushaf?|109|111|110|108|Answer as keyed in the source question set.
+What is the number of Surah Al-Baqarah in the Mushaf?|2|1|3|4|Answer as keyed in the source question set.
+What is the number of Surah Al-Masad in the Mushaf?|111|110|113|112|Answer as keyed in the source question set.
+What is the number of Surah Al-Falaq in the Mushaf?|113|111|112|114|Answer as keyed in the source question set.
+What is the number of Surah Ar-Rahman in the Mushaf?|55|54|56|57|Answer as keyed in the source question set.
+What is the number of Surah Muhammad in the Mushaf?|47|46|48|49|Answer as keyed in the source question set.
+What is the number of Surah Al-Isra' in the Mushaf?|17|18|19|16|Answer as keyed in the source question set.
+What is the number of Surah Ya-Sin in the Mushaf?|36|35|37|38|Answer as keyed in the source question set.
+What is the number of Surah Quraysh in the Mushaf?|106|105|107|108|Answer as keyed in the source question set.
+What is the number of Surah Al-Qadr in the Mushaf?|97|98|99|96|Answer as keyed in the source question set.
+What is the number of Surah An-Nisa' in the Mushaf?|4|6|5|3|Answer as keyed in the source question set.
+What is the number of Surah Al-Kawthar in the Mushaf?|108|109|107|110|Answer as keyed in the source question set.
+What is the number of Surah An-Nur in the Mushaf?|24|23|25|26|Answer as keyed in the source question set.
+What is the number of Surah Al-An'am in the Mushaf?|6|8|7|5|Answer as keyed in the source question set.
+What is the number of Surah Al-Ikhlas in the Mushaf?|112|111|113|114|Answer as keyed in the source question set.
+What is the number of Surah An-Nasr in the Mushaf?|110|109|111|112|Answer as keyed in the source question set.
+What is the number of Surah Al-Kahf in the Mushaf?|18|19|17|20|Answer as keyed in the source question set.
+What is the number of Surah Al-Asr in the Mushaf?|103|104|105|102|Answer as keyed in the source question set.
+What is the number of Surah Al-Mulk in the Mushaf?|67|69|66|68|Answer as keyed in the source question set.
+What is the number of Surah Ta-Ha in the Mushaf?|20|19|21|22|Answer as keyed in the source question set.
+#Hausa Language & Culture
+Wanne ne jam'in "yaro"?|Yara|Yarinya|Yarona|Yaranta|Yaro ɗaya, yara da yawa.
+Kishiyar "babba" ita ce|Ƙarami|Dogo|Fari|Nauyi|Babba da ƙarami kishiyoyi ne.
+Cika karin magana: Komai nisan dare,|gari zai waye|rana za ta faɗi|ruwa zai zo|wata zai ɓuya|Yana ƙarfafa haƙuri da fata.
+"Yarinya ___ zo." Cika gurbin.|ta|ya|sun|ka|Yarinya jinsin mace ne.
+Wanne rukuni ne na haruffa masu lanƙwasa?|ɓ ɗ ƙ|p v x|a e i|m n r|Haruffan Boko na musamman na Hausa.
+A cikin "Audu ya sayi littafi", aikatau shi ne|sayi|Audu|littafi|ya|Aikatau yana nuna aiki.
+Hasumiyar Gobarau tana jihar|Katsina|Kebbi|Borno|Bauchi|Tsohon ginin tarihi ne a birnin Katsina.
+"Hawan Sallah" biki ne da ya shahara da|Hawan dawakai|Tseren kwale-kwale|Farautar kifi|Noman rani|Ana yinsa a lokacin Sallah.
+Wanne ne sunan abu (suna)?|Teburi|Gudu|Sosai|Kuma|Teburi abu ne.
+Baƙaƙen Hausa masu ƙugiya su ne|ɓ, ɗ, ƙ|t, d, k|s, z, sh|p, v, x|Answer as keyed in the source question set.
+Wasulan Hausa guda nawa ne a rubutu?|Biyar|Goma|Uku|Bakwai|Answer as keyed in the source question set.
+Wanne daga cikin waɗannan wasali ne?|a|t|b|m|Answer as keyed in the source question set.
+Wanne daga cikin waɗannan baƙi ne?|k|u|i|o|Answer as keyed in the source question set.
+Kalmar da ke maye gurbin suna ita ce|wakilin suna|aikatau|amsa-kama|siffa|Answer as keyed in the source question set.
+Kalmar da ke nuna aiki ita ce|aikatau|siffa|suna|harafi|Answer as keyed in the source question set.
+Kalmar da ke bayyana yanayin suna ita ce|siffa|mahaɗi|aikatau|wakilin suna|Answer as keyed in the source question set.
+A jimlar "Audu ya sayi doki", wace ce kalmar aiki?|sayi|doki|Audu|ya|Answer as keyed in the source question set.
+A jimlar "Audu ya sayi doki", wane ne karɓau?|doki|Audu|ya|sayi|Answer as keyed in the source question set.
+A jimlar "Binta ta dafa abinci", wane ne yake aikin?|Binta|ta|dafa|abinci|Answer as keyed in the source question set.
+"Yarinya kyakkyawa" — wace ce siffa?|kyakkyawa|duka biyun|babu|yarinya|Answer as keyed in the source question set.
+Alamar da ake sanya wa a ƙarshen tambaya ita ce|alamar tambaya (?)|aya (.)|waƙafi (,)|alamar motsin rai (!)|Answer as keyed in the source question set.
+Alamar da ke ƙarshen cikakkiyar jimlar bayani ita ce|aya (.)|ruwa biyu (:)|waƙafi (,)|baka biyu ()|Answer as keyed in the source question set.
+Karin magana: "Haƙuri maganin..."|zaman duniya|barci|ciwon kai|yunwa|Answer as keyed in the source question set.
+Karin magana: "Sannu ba ta hana..."|zuwa|barci|ci|magana|Answer as keyed in the source question set.
+Karin magana: "Komai nisan dare..."|gari zai waye|wata ya fita|ruwa ya sauka|rana ta faɗi|Answer as keyed in the source question set.
+Karin magana: "Kowa ya bar gida..."|gida ya bar shi|ba ya dawowa|zai yi kuka|ya yi kuɗi|Answer as keyed in the source question set.
+Karin magana: "Ruwa ba ya tsami..."|banza|a rijiya|sanyi|zafi|Answer as keyed in the source question set.
+Karin magana: "Mai haƙuri yakan dafa..."|dutse har ya sha romonsa|shinkafa da wake|ruwa ya zama mai|nama ba tare da wuta ba|Answer as keyed in the source question set.
+Karin magana: "Gani ya kori..."|ji|barci|yunwa|tsoro|Answer as keyed in the source question set.
+Mai yin noma ana kiransa|manomi|masunci|maƙeri|makiyayi|Answer as keyed in the source question set.
+Mai kiwon shanu ana kiransa|makiyayi|majemi|maɗinki|manomi|Answer as keyed in the source question set.
+Mai ƙera kayan ƙarfe ana kiransa|maƙeri|masassaƙi|maginin tukwane|marini|Answer as keyed in the source question set.
+Mai kama kifi ana kiransa|masunci|mafarauci|mahauci|manomi|Answer as keyed in the source question set.
+Mai sayar da nama ana kiransa|mahauci|maƙeri|wanzami|marini|Answer as keyed in the source question set.
+Mai yin aski ana kiransa|wanzami|masaƙi|majemi|mahauci|Answer as keyed in the source question set.
+Mai gyaran fata ana kiransa|majemi|marini|maƙeri|masassaƙi|Answer as keyed in the source question set.
+Mai saƙa tufafi ana kiransa|masaƙi|majemi|maɗinki|marini|Answer as keyed in the source question set.
+Mai sassaƙa itace ana kiransa|masassaƙi|mahauci|maƙeri|masaƙi|Answer as keyed in the source question set.
+Mai farautar namun daji ana kiransa|mafarauci|makiyayi|attajiri|masunci|Answer as keyed in the source question set.
+Mai rina tufafi ana kiransa|marini|majemi|masaƙi|wanzami|Answer as keyed in the source question set.
+Ɗan'uwan mahaifinka shi ne|baffanka|jikanka|surukinka|abokinka|Answer as keyed in the source question set.
+Ɗan ɗanka shi ne|jikanka|yayanka|ƙanenka|surukinka|Answer as keyed in the source question set.
+Mahaifiyar matarka ita ce|surukarka|kakarka|gwaggonka|yayarka|Answer as keyed in the source question set.
+'Yar'uwar mahaifinka ita ce|gwaggonka|surukarka|jikarka|innarka ta goyo|Answer as keyed in the source question set.
+Wanda aka haifa bayanka namiji shi ne|ƙanenka|kakanka|baffanka|yayanka|Answer as keyed in the source question set.
+Kwana bakwai suna yin|mako ɗaya|kwana biyu|shekara ɗaya|wata ɗaya|Answer as keyed in the source question set.
+Ranar da ta biyo bayan Litinin ita ce|Talata|Lahadi|Laraba|Alhamis|Answer as keyed in the source question set.
+Ranar da ta gabaci Juma'a ita ce|Alhamis|Talata|Laraba|Asabar|Answer as keyed in the source question set.
+Bayan Asabar sai|Lahadi|Juma'a|Talata|Litinin|Answer as keyed in the source question set.
+Lokacin da ake yin ruwan sama shi ne|damina|rani|hunturu|bazara|Answer as keyed in the source question set.
+Lokacin sanyi da iska mai ƙura shi ne|hunturu|bazara|kaka|damina|Answer as keyed in the source question set.
+Lokacin girbin amfanin gona shi ne|kaka|bazara|hunturu|damina|Answer as keyed in the source question set.
+Wanne daga cikin waɗannan suna ne?|littafi|ja|gudu|da|Answer as keyed in the source question set.
+Wanne daga cikin waɗannan aikatau ne?|gudu|fari|amma|tebur|Answer as keyed in the source question set.
+Wanne daga cikin waɗannan mahaɗi ne?|amma|gida|kore|tsalle|Answer as keyed in the source question set.
+Wakilin suna na mutum na farko, tilo, shi ne|ni|kai|su|shi|Answer as keyed in the source question set.
+Wakilin suna na mutum na uku, jam'i, shi ne|su|ku|mu|ita|Answer as keyed in the source question set.
+Launin ganye shi ne|kore|fari|baƙi|ja|Answer as keyed in the source question set.
+Launin madara shi ne|fari|shuɗi|kore|rawaya|Answer as keyed in the source question set.
+Launin gawayi shi ne|baƙi|kore|fari|ja|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 10 da Hausa?|goma|talatin|saba'in|dubu|Answer as keyed in the source question set.
+Menene kishiyar kalmar "zafi"?|sanyi|zauna|ƙarya|yamma|Answer as keyed in the source question set.
+Menene jam'in kalmar "hula"?|huluna|itatuwa|littattafai|kujeru|Answer as keyed in the source question set.
+Menene kishiyar kalmar "gaskiya"?|ƙarya|fita|rana|zauna|Answer as keyed in the source question set.
+Menene jam'in kalmar "littafi"?|littattafai|yara|dawaki|kujeru|Answer as keyed in the source question set.
+Menene kishiyar kalmar "buɗe"?|rufe|ƙasa|baya|kaɗan|Answer as keyed in the source question set.
+Menene kishiyar kalmar "dare"?|rana|kusa|kuka|gajere|Answer as keyed in the source question set.
+Menene jam'in kalmar "kujera"?|kujeru|mutane|gidaje|motoci|Answer as keyed in the source question set.
+Menene kishiyar kalmar "nesa"?|kusa|baƙi|yamma|marar nauyi|Answer as keyed in the source question set.
+Menene kishiyar kalmar "fari"?|baƙi|rufe|yamma|gajere|Answer as keyed in the source question set.
+Menene jam'in kalmar "mace"?|mata|gidaje|yara|hanyoyi|Answer as keyed in the source question set.
+Menene jam'in kalmar "itace"?|itatuwa|motoci|huluna|kujeru|Answer as keyed in the source question set.
+Menene jam'in kalmar "hanya"?|hanyoyi|huluna|ƙofofi|tebura|Answer as keyed in the source question set.
+Menene jam'in kalmar "yaro"?|yara|dawaki|itatuwa|shanu|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 70 da Hausa?|saba'in|casa'in|goma sha ɗaya|tamanin|Answer as keyed in the source question set.
+Menene jam'in kalmar "tebur"?|tebura|huluna|hanyoyi|itatuwa|Answer as keyed in the source question set.
+Menene kishiyar kalmar "sama"?|ƙasa|gajere|baya|zauna|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 40 da Hausa?|arba'in|sittin|saba'in|dubu|Answer as keyed in the source question set.
+Menene kishiyar kalmar "gaba"?|baya|ƙarya|gajere|ƙasa|Answer as keyed in the source question set.
+Menene kishiyar kalmar "yawa"?|kaɗan|rufe|ƙarya|yamma|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 30 da Hausa?|talatin|dubu|sittin|goma|Answer as keyed in the source question set.
+Menene jam'in kalmar "ƙofa"?|ƙofofi|karnuka|yara|riguna|Answer as keyed in the source question set.
+Menene kishiyar kalmar "sabo"?|tsoho|fita|ƙarami|baya|Answer as keyed in the source question set.
+Menene kishiyar kalmar "dariya"?|kuka|tsoho|marar nauyi|baya|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 60 da Hausa?|sittin|ashirin|arba'in|goma|Answer as keyed in the source question set.
+Menene jam'in kalmar "gida"?|gidaje|kujeru|yara|itatuwa|Answer as keyed in the source question set.
+Menene kishiyar kalmar "safe"?|yamma|fita|baya|sanyi|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 1000 da Hausa?|dubu|sittin|arba'in|ɗari|Answer as keyed in the source question set.
+Menene kishiyar kalmar "shiga"?|fita|ƙarya|talauci|yamma|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 100 da Hausa?|ɗari|talatin|goma|hamsin|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 50 da Hausa?|hamsin|goma|ashirin|dubu|Answer as keyed in the source question set.
+Menene jam'in kalmar "doki"?|dawaki|mata|hanyoyi|ƙofofi|Answer as keyed in the source question set.
+Menene jam'in kalmar "mota"?|motoci|riguna|shanu|kujeru|Answer as keyed in the source question set.
+Menene jam'in kalmar "tunkiya"?|tumaki|dawaki|motoci|awaki|Answer as keyed in the source question set.
+Menene kishiyar kalmar "mai nauyi"?|marar nauyi|baƙi|hagu|rufe|Answer as keyed in the source question set.
+Menene jam'in kalmar "kare"?|karnuka|tumaki|motoci|hanyoyi|Answer as keyed in the source question set.
+Menene kishiyar kalmar "kyau"?|muni|kaɗan|sanyi|gajere|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 80 da Hausa?|tamanin|casa'in|hamsin|saba'in|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 20 da Hausa?|ashirin|goma sha ɗaya|saba'in|sittin|Answer as keyed in the source question set.
+Menene jam'in kalmar "saniya"?|shanu|riguna|awaki|huluna|Answer as keyed in the source question set.
+Menene kishiyar kalmar "wadata"?|talauci|fita|ƙasa|marar nauyi|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 90 da Hausa?|casa'in|goma sha ɗaya|talatin|tamanin|Answer as keyed in the source question set.
+Menene jam'in kalmar "riga"?|riguna|kujeru|karnuka|littattafai|Answer as keyed in the source question set.
+Menene kishiyar kalmar "dama"?|hagu|ƙarami|kuka|kusa|Answer as keyed in the source question set.
+Menene kishiyar kalmar "dogo"?|gajere|zauna|ƙarami|muni|Answer as keyed in the source question set.
+Yaya ake faɗin lamba 11 da Hausa?|goma sha ɗaya|sittin|dubu|tamanin|Answer as keyed in the source question set.
+Menene kishiyar kalmar "tashi"?|zauna|kuka|ƙasa|ƙarami|Answer as keyed in the source question set.
+Menene kishiyar kalmar "babba"?|ƙarami|hagu|zauna|baya|Answer as keyed in the source question set.
+Menene jam'in kalmar "mutum"?|mutane|mata|huluna|hanyoyi|Answer as keyed in the source question set.
+#English Language
+Choose the correct sentence.|The committee submits its report.|The committee submit its report yesterday.|The committee submitting its report.|The committee have submit its report.|A collective noun acting as one unit takes a singular verb.
+Pupils must comply ___ the dress code.|with|to|on|by|The idiom is "comply with".
+The opposite of "mitigate" is|aggravate|reduce|soften|ease|Mitigate means make less severe.
+#Mathematics
+3⁴ − 2⁵ equals|49|17|113|65|81 − 32 = 49.
+40% of 45 pupils are girls. Number of boys?|27|18|25|30|60% of 45 = 27.
+Solve 3(2x − 4) = 18.|x = 5|x = 3|x = 7|x = 1|2x − 4 = 6, so 2x = 10.
+LCM of 12, 18 and 30 is|180|90|360|60|2² × 3² × 5.
+450 g to 1.8 kg in simplest form is|1:4|1:3|4:1|2:9|450:1800 = 1:4.
+Cost 2,400; selling price 2,880. Profit percent?|20%|16.7%|48%|25%|480 ÷ 2400 × 100.
+Find 10% of 350.|35|40|30|45|10/100 × 350 = 35.
+Find 25% of 480.|120|125|115|130|25/100 × 480 = 120.
+Find 15% of 600.|90|95|85|100|15/100 × 600 = 90.
+Find 30% of 250.|75|80|70|85|30/100 × 250 = 75.
+Find 75% of 160.|120|125|115|130|75/100 × 160 = 120.
+Find 5% of 900.|45|50|40|55|5/100 × 900 = 45.
+Share ₦200 in the ratio 2:3. What is the larger share?|₦120|₦80|₦160|₦100|One part is ₦40; 3 parts = ₦120.
+Share ₦300 in the ratio 1:4. What is the larger share?|₦240|₦60|₦300|₦150|One part is ₦60; 4 parts = ₦240.
+Share ₦200 in the ratio 3:5. What is the larger share?|₦125|₦75|₦150|₦100|One part is ₦25; 5 parts = ₦125.
+Share ₦330 in the ratio 4:7. What is the larger share?|₦210|₦120|₦240|₦165|One part is ₦30; 7 parts = ₦210.
+Share ₦220 in the ratio 5:6. What is the larger share?|₦120|₦100|₦140|₦110|One part is ₦20; 6 parts = ₦120.
+Share ₦450 in the ratio 2:7. What is the larger share?|₦350|₦100|₦400|₦225|One part is ₦50; 7 parts = ₦350.
+Solve for x: 3x + 5 = 17.|4|5|3|7|3x = 12, so x = 4.
+Solve for x: 5x + 2 = 37.|7|8|6|10|5x = 35, so x = 7.
+Solve for x: 2x + 11 = 29.|9|10|8|12|2x = 18, so x = 9.
+Solve for x: 7x + 4 = 25.|3|4|2|6|7x = 21, so x = 3.
+Solve for x: 4x + 9 = 57.|12|13|11|15|4x = 48, so x = 12.
+Solve for x: 6x + 1 = 49.|8|9|7|11|6x = 48, so x = 8.
+A rectangle is 8 m by 5 m. What is its area?|40 m²|26 m²|48 m²|35 m²|Area = 8 × 5.
+A rectangle is 12 m by 7 m. What is its area?|84 m²|38 m²|96 m²|77 m²|Area = 12 × 7.
+A rectangle is 15 m by 4 m. What is its area?|60 m²|38 m²|75 m²|56 m²|Area = 15 × 4.
+A rectangle is 9 m by 6 m. What is its area?|54 m²|30 m²|63 m²|48 m²|Area = 9 × 6.
+A rectangle is 20 m by 11 m. What is its area?|220 m²|62 m²|240 m²|209 m²|Area = 20 × 11.
+A rectangle is 14 m by 10 m. What is its area?|140 m²|48 m²|154 m²|130 m²|Area = 14 × 10.
+A triangle has base 10 cm and height 6 cm. Its area is|30 cm²|60 cm²|16 cm²|40 cm²|Area = ½ × base × height.
+A triangle has base 8 cm and height 7 cm. Its area is|28 cm²|56 cm²|15 cm²|36 cm²|Area = ½ × base × height.
+A triangle has base 12 cm and height 9 cm. Its area is|54 cm²|108 cm²|21 cm²|66 cm²|Area = ½ × base × height.
+A triangle has base 14 cm and height 5 cm. Its area is|35 cm²|70 cm²|19 cm²|49 cm²|Area = ½ × base × height.
+A triangle has base 16 cm and height 11 cm. Its area is|88 cm²|176 cm²|27 cm²|104 cm²|Area = ½ × base × height.
+A triangle has base 20 cm and height 13 cm. Its area is|130 cm²|260 cm²|33 cm²|150 cm²|Area = ½ × base × height.
+Find the mean of 4, 8, 9, 11, 13.|9|11|7|13|Total 45 ÷ 5 = 9.
+Find the mean of 6, 10, 12, 14, 18.|12|14|10|16|Total 60 ÷ 5 = 12.
+Find the mean of 3, 5, 7, 15, 20.|10|12|8|14|Total 50 ÷ 5 = 10.
+Find the mean of 11, 13, 17, 19, 25.|17|19|15|21|Total 85 ÷ 5 = 17.
+Find the mean of 20, 25, 30, 35, 45.|31|33|29|35|Total 155 ÷ 5 = 31.
+Find the mean of 2, 9, 9, 16, 24.|12|14|10|16|Total 60 ÷ 5 = 12.
+Work out 1/2 + 1/3.|5/6|2/5|1|7/6|Use a common denominator, then add the numerators.
+Work out 1/4 + 2/5.|13/20|1/3|7/10|3/4|Use a common denominator, then add the numerators.
+Work out 2/3 + 1/6.|5/6|1/3|1|7/6|Use a common denominator, then add the numerators.
+Work out 3/8 + 1/4.|5/8|1/3|3/4|7/8|Use a common denominator, then add the numerators.
+Work out 1/5 + 1/10.|3/10|2/15|2/5|1/2|Use a common denominator, then add the numerators.
+Work out 3/7 + 1/2.|13/14|4/9|1|15/14|Use a common denominator, then add the numerators.
+Simple interest on ₦2000 at 5% a year for 2 years is|₦200|₦100|₦2200|₦300|I = PRT ÷ 100.
+Simple interest on ₦5000 at 10% a year for 3 years is|₦1500|₦500|₦6500|₦1600|I = PRT ÷ 100.
+Simple interest on ₦1500 at 4% a year for 5 years is|₦300|₦60|₦1800|₦400|I = PRT ÷ 100.
+Simple interest on ₦8000 at 5% a year for 4 years is|₦1600|₦400|₦9600|₦1700|I = PRT ÷ 100.
+Simple interest on ₦3000 at 7% a year for 2 years is|₦420|₦210|₦3420|₦520|I = PRT ÷ 100.
+Simple interest on ₦12000 at 3% a year for 3 years is|₦1080|₦360|₦13080|₦1180|I = PRT ÷ 100.
+A car travels 180 km in 3 hours. Its average speed is|60 km/h|70 km/h|55 km/h|177 km/h|Speed = distance ÷ time.
+A car travels 180 km in 4 hours. Its average speed is|45 km/h|55 km/h|40 km/h|176 km/h|Speed = distance ÷ time.
+A car travels 160 km in 2 hours. Its average speed is|80 km/h|90 km/h|75 km/h|158 km/h|Speed = distance ÷ time.
+A car travels 250 km in 5 hours. Its average speed is|50 km/h|60 km/h|45 km/h|245 km/h|Speed = distance ÷ time.
+A car travels 216 km in 3 hours. Its average speed is|72 km/h|82 km/h|67 km/h|213 km/h|Speed = distance ÷ time.
+A car travels 360 km in 4 hours. Its average speed is|90 km/h|100 km/h|85 km/h|356 km/h|Speed = distance ÷ time.
+Solve for x: 7x + 13 = 41|4|3|6|5|Answer as keyed in the source question set.
+Find 5% of 120.|6|4|16|11|Method: percentage × number ÷ 100.
+Find the simple interest on ₦9,500 at 3% per annum for 4 years.|₦1,140|₦2,280|₦1,235|₦10,640|Method: I = PRT ÷ 100.
+Find the mean of 20, 3, 18, 8, 6.|11|10|12|13|Method: sum ÷ number of values.
+Find the median of 7, 29, 28, 6, 17.|17|7|28|29|Method: the middle value after sorting.
+Find the area of a rectangle 5 cm long and 20 cm wide.|100 cm²|80 cm²|50 cm²|105 cm²|Method: length × width.
+Find the circumference of a circle of radius 49 cm (take pi = 22/7).|308 cm|7546 cm|154 cm|315 cm|Method: C = 2πr.
+Find the area of a circle of radius 7 cm (take pi = 22/7).|154 cm²|77 cm²|44 cm²|308 cm²|Method: A = πr².
+Two angles of a triangle are 71 degrees and 37 degrees. Find the third.|72 degrees|252 degrees|82 degrees|67 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 5 cm and 12 cm. Find the hypotenuse.|13 cm|17 cm|14 cm|11 cm|Method: c² = a² + b².
+Simplify 5² × 5³.|5⁵|5⁴|5⁶|25⁵|Add the powers of the same base.
+Evaluate log₂ 8.|3|4|2|5|Answer as keyed in the source question set.
+Find the H.C.F. of 49 and 21.|7|1|49|21|Method: largest common factor.
+Find the L.C.M. of 21 and 7.|21|294|7|42|Method: a × b ÷ H.C.F..
+Evaluate 1/6 + 1/4.|5/12|1/24|11/24|1/5|Answer as keyed in the source question set.
+Find the 11th term of the A.P. 9, 13, 17, ...|49|53|50|45|Method: a + (n − 1)d.
+Find the 4th term of the G.P. 2, 6, 18, ...|54|56|18|162|Method: arⁿ⁻¹.
+Solve: x² - 11x + 18 = 0|x = 2 or 9|x = 2 or -9|x = -2 or -9|x = 11 or 18|Answer as keyed in the source question set.
+If x + y = 24 and x - y = 22, find x.|23|24|22|1|Answer as keyed in the source question set.
+A car travels 327 km in 3 hours. Find its average speed.|109 km/h|119 km/h|114 km/h|99 km/h|Method: distance ÷ time.
+A bag has 5 red and 6 blue balls. One is picked at random. Find the probability that it is red.|5/11|5/6|1/11|6/11|Answer as keyed in the source question set.
+An article bought for ₦1450 is sold for ₦1812. Find the percentage profit.|25%|50%|30%|20%|Method: profit ÷ cost × 100.
+Share ₦306 in the ratio 4:5. What is the first share?|₦136|₦170|₦146|₦34|Method: total × first part ÷ sum of parts.
+If y = 7x⁵, find dy/dx at x = 2.|560|80|224|112|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Find the sum of interior angles of a polygon with 7 sides.|900 degrees|720 degrees|360 degrees|1260 degrees|Method: (n − 2) × 180°.
+Solve for x: 5x + 19 = 34|3|5|2|4|Answer as keyed in the source question set.
+Find 25% of 700.|175|185|173|180|Method: percentage × number ÷ 100.
+Find the simple interest on ₦8,500 at 7% per annum for 5 years.|₦2,975|₦5,950|₦11,475|₦3,060|Method: I = PRT ÷ 100.
+Find the mean of 11, 21, 4, 5, 19.|12|11|13|14|Method: sum ÷ number of values.
+Find the median of 28, 12, 23, 11, 33.|23|28|12|11|Method: the middle value after sorting.
+Find the area of a rectangle 16 cm long and 4 cm wide.|64 cm²|60 cm²|40 cm²|80 cm²|Method: length × width.
+Find the circumference of a circle of radius 77 cm (take pi = 22/7).|484 cm|18634 cm|242 cm|491 cm|Method: C = 2πr.
+Find the area of a circle of radius 14 cm (take pi = 22/7).|616 cm²|308 cm²|1232 cm²|88 cm²|Method: A = πr².
+Two angles of a triangle are 70 degrees and 66 degrees. Find the third.|44 degrees|54 degrees|39 degrees|224 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 24 cm and 45 cm. Find the hypotenuse.|51 cm|49 cm|69 cm|52 cm|Method: c² = a² + b².
+Simplify 4⁶ × 4⁵.|4¹¹|4³⁰|16¹¹|4¹²|Add the powers of the same base.
+Evaluate log₁₀ 100.|2|4|1|3|Answer as keyed in the source question set.
+Find the H.C.F. of 20 and 28.|4|28|1|20|Method: largest common factor.
+Find the L.C.M. of 26 and 25.|650|1|1300|676|Method: a × b ÷ H.C.F..
+Evaluate 1/2 + 1/8.|5/8|1/16|11/16|1/5|Answer as keyed in the source question set.
+Find the 17th term of the A.P. 5, 14, 23, ...|149|150|158|140|Method: a + (n − 1)d.
+Find the 4th term of the G.P. 4, 12, 36, ...|108|112|36|324|Method: arⁿ⁻¹.
+Solve: x² - 14x + 48 = 0|x = 6 or 8|x = 14 or 48|x = -6 or -8|x = 6 or -8|Answer as keyed in the source question set.
+If x + y = 21 and x - y = 1, find x.|11|10|12|21|Answer as keyed in the source question set.
+A car travels 220 km in 5 hours. Find its average speed.|44 km/h|54 km/h|49 km/h|34 km/h|Method: distance ÷ time.
+A bag has 2 red and 3 blue balls. One is picked at random. Find the probability that it is red.|2/5|2/3|1/5|3/5|Answer as keyed in the source question set.
+An article bought for ₦1000 is sold for ₦1200. Find the percentage profit.|20%|25%|40%|15%|Method: profit ÷ cost × 100.
+Share ₦270 in the ratio 7:2. What is the first share?|₦210|₦220|₦30|₦60|Method: total × first part ÷ sum of parts.
+If y = 8x⁶, find dy/dx at x = 2.|1536|192|256|512|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Solve for x: 9x + 18 = 90|8|10|7|9|Answer as keyed in the source question set.
+Find 25% of 200.|50|55|48|60|Method: percentage × number ÷ 100.
+Find the simple interest on ₦7,500 at 10% per annum for 4 years.|₦3,000|₦6,000|₦10,500|₦3,075|Method: I = PRT ÷ 100.
+Find the mean of 24, 15, 13, 23, 30.|21|22|20|23|Method: sum ÷ number of values.
+Find the median of 26, 16, 11, 7, 13.|13|26|16|11|Method: the middle value after sorting.
+Find the area of a rectangle 7 cm long and 10 cm wide.|70 cm²|34 cm²|77 cm²|60 cm²|Method: length × width.
+Find the area of a circle of radius 28 cm (take pi = 22/7).|2464 cm²|176 cm²|1232 cm²|4928 cm²|Method: A = πr².
+Two angles of a triangle are 35 degrees and 61 degrees. Find the third.|84 degrees|79 degrees|264 degrees|94 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 40 cm and 42 cm. Find the hypotenuse.|58 cm|59 cm|56 cm|82 cm|Method: c² = a² + b².
+Simplify 4⁴ × 4².|4⁶|4⁸|4⁷|16⁶|Add the powers of the same base.
+Evaluate log₃ 243.|5|7|6|4|Answer as keyed in the source question set.
+Find the H.C.F. of 55 and 121.|11|121|1|55|Method: largest common factor.
+Find the L.C.M. of 8 and 26.|104|416|112|2|Method: a × b ÷ H.C.F..
+Evaluate 1/8 + 1/6.|7/24|1/7|1/48|5/16|Answer as keyed in the source question set.
+Find the 22th term of the A.P. 10, 12, 14, ...|52|53|50|54|Method: a + (n − 1)d.
+Find the 5th term of the G.P. 4, 12, 36, ...|324|972|108|328|Method: arⁿ⁻¹.
+Solve: x² - 9x + 14 = 0|x = 2 or 7|x = -2 or -7|x = 2 or -7|x = 9 or 14|Answer as keyed in the source question set.
+If x + y = 31 and x - y = 9, find x.|20|31|11|21|Answer as keyed in the source question set.
+A car travels 162 km in 2 hours. Find its average speed.|81 km/h|91 km/h|86 km/h|71 km/h|Method: distance ÷ time.
+A bag has 3 red and 2 blue balls. One is picked at random. Find the probability that it is red.|3/5|1/5|3/2|2/5|Answer as keyed in the source question set.
+An article bought for ₦750 is sold for ₦975. Find the percentage profit.|30%|35%|25%|60%|Method: profit ÷ cost × 100.
+Share ₦78 in the ratio 2:1. What is the first share?|₦52|₦26|₦62|₦44|Method: total × first part ÷ sum of parts.
+If y = 2x³, find dy/dx at x = 2.|24|8|16|12|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Find the sum of interior angles of a polygon with 14 sides.|2160 degrees|1980 degrees|360 degrees|2520 degrees|Method: (n − 2) × 180°.
+Solve for x: 4x + 4 = 44|10|11|9|12|Answer as keyed in the source question set.
+Find 30% of 60.|18|16|28|23|Method: percentage × number ÷ 100.
+Find the simple interest on ₦2,000 at 5% per annum for 6 years.|₦600|₦2,600|₦1,200|₦620|Method: I = PRT ÷ 100.
+Find the mean of 14, 6, 22, 10, 13.|13|14|12|15|Method: sum ÷ number of values.
+Find the median of 40, 25, 32, 9, 33.|32|40|9|25|Method: the middle value after sorting.
+Find the area of a rectangle 17 cm long and 18 cm wide.|306 cm²|70 cm²|323 cm²|288 cm²|Method: length × width.
+Find the circumference of a circle of radius 56 cm (take pi = 22/7).|352 cm|359 cm|9856 cm|176 cm|Method: C = 2πr.
+Find the area of a circle of radius 35 cm (take pi = 22/7).|3850 cm²|220 cm²|1925 cm²|7700 cm²|Method: A = πr².
+Two angles of a triangle are 40 degrees and 39 degrees. Find the third.|101 degrees|111 degrees|96 degrees|281 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 9 cm and 12 cm. Find the hypotenuse.|15 cm|13 cm|21 cm|16 cm|Method: c² = a² + b².
+Simplify 4⁵ × 4³.|4⁸|4¹⁵|16⁸|4⁹|Add the powers of the same base.
+Find the H.C.F. of 55 and 33.|11|33|1|55|Method: largest common factor.
+Find the L.C.M. of 26 and 21.|546|1|572|1092|Method: a × b ÷ H.C.F..
+Evaluate 1/2 + 1/6.|2/3|1/12|1/4|3/4|Answer as keyed in the source question set.
+Find the 16th term of the A.P. 5, 8, 11, ...|50|53|51|47|Method: a + (n − 1)d.
+Find the 5th term of the G.P. 3, 6, 12, ...|48|51|96|24|Method: arⁿ⁻¹.
+Solve: x² - 10x + 24 = 0|x = 4 or 6|x = -4 or -6|x = 10 or 24|x = 4 or -6|Answer as keyed in the source question set.
+If x + y = 29 and x - y = 21, find x.|25|26|29|4|Answer as keyed in the source question set.
+A car travels 864 km in 8 hours. Find its average speed.|108 km/h|98 km/h|113 km/h|118 km/h|Method: distance ÷ time.
+A bag has 3 red and 3 blue balls. One is picked at random. Find the probability that it is red.|1/2|1|1/6|1/4|Answer as keyed in the source question set.
+An article bought for ₦1350 is sold for ₦1620. Find the percentage profit.|20%|15%|40%|25%|Method: profit ÷ cost × 100.
+Share ₦252 in the ratio 2:5. What is the first share?|₦72|₦82|₦36|₦180|Method: total × first part ÷ sum of parts.
+If y = 7x³, find dy/dx at x = 2.|84|12|56|28|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Find the sum of interior angles of a polygon with 9 sides.|1260 degrees|1080 degrees|360 degrees|1620 degrees|Method: (n − 2) × 180°.
+Solve for x: 9x + 7 = 61|6|5|8|7|Answer as keyed in the source question set.
+Find 30% of 600.|180|185|190|178|Method: percentage × number ÷ 100.
+Find the simple interest on ₦6,500 at 7% per annum for 2 years.|₦910|₦1,820|₦975|₦7,410|Method: I = PRT ÷ 100.
+Find the mean of 9, 5, 9, 17, 10.|10|9|12|11|Method: sum ÷ number of values.
+Find the median of 23, 15, 32, 41, 2.|23|32|15|41|Method: the middle value after sorting.
+Find the area of a rectangle 18 cm long and 14 cm wide.|252 cm²|64 cm²|238 cm²|270 cm²|Method: length × width.
+Find the circumference of a circle of radius 91 cm (take pi = 22/7).|572 cm|26026 cm|286 cm|579 cm|Method: C = 2πr.
+Find the area of a circle of radius 77 cm (take pi = 22/7).|18634 cm²|484 cm²|9317 cm²|37268 cm²|Method: A = πr².
+Two angles of a triangle are 40 degrees and 37 degrees. Find the third.|103 degrees|113 degrees|98 degrees|283 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 14 cm and 48 cm. Find the hypotenuse.|50 cm|48 cm|62 cm|51 cm|Method: c² = a² + b².
+Simplify 5³ × 5⁵.|5⁸|5⁹|25⁸|5¹⁵|Add the powers of the same base.
+Evaluate log₅ 25.|2|1|3|4|Answer as keyed in the source question set.
+Find the H.C.F. of 105 and 165.|15|105|1|165|Method: largest common factor.
+Find the L.C.M. of 16 and 27.|432|864|448|1|Method: a × b ÷ H.C.F..
+Evaluate 1/2 + 1/7.|9/14|1/14|5/7|2/9|Answer as keyed in the source question set.
+Find the 12th term of the A.P. 3, 7, 11, ...|47|48|51|43|Method: a + (n − 1)d.
+Find the 6th term of the G.P. 1, 2, 4, ...|32|64|16|33|Method: arⁿ⁻¹.
+Solve: x² - 11x + 24 = 0|x = 3 or 8|x = -3 or -8|x = 11 or 24|x = 3 or -8|Answer as keyed in the source question set.
+If x + y = 38 and x - y = 10, find x.|24|25|14|38|Answer as keyed in the source question set.
+A car travels 530 km in 5 hours. Find its average speed.|106 km/h|111 km/h|96 km/h|116 km/h|Method: distance ÷ time.
+A bag has 4 red and 3 blue balls. One is picked at random. Find the probability that it is red.|4/7|3/7|4/3|1/7|Answer as keyed in the source question set.
+An article bought for ₦1850 is sold for ₦2775. Find the percentage profit.|50%|100%|55%|45%|Method: profit ÷ cost × 100.
+Share ₦15 in the ratio 2:1. What is the first share?|₦10|₦20|₦12|₦5|Method: total × first part ÷ sum of parts.
+If y = 3x⁴, find dy/dx at x = 3.|324|108|243|81|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Find the sum of interior angles of a polygon with 8 sides.|1080 degrees|900 degrees|360 degrees|1440 degrees|Method: (n − 2) × 180°.
+Solve for x: 5x + 9 = 19|2|3|1|4|Answer as keyed in the source question set.
+Find 20% of 400.|80|90|85|78|Method: percentage × number ÷ 100.
+Find the simple interest on ₦9,000 at 5% per annum for 6 years.|₦2,700|₦5,400|₦2,790|₦11,700|Method: I = PRT ÷ 100.
+Find the mean of 12, 10, 19, 15, 29.|17|18|16|19|Method: sum ÷ number of values.
+Find the median of 10, 5, 49, 24, 31.|24|49|10|5|Method: the middle value after sorting.
+Find the area of a rectangle 24 cm long and 19 cm wide.|456 cm²|437 cm²|86 cm²|480 cm²|Method: length × width.
+Find the area of a circle of radius 98 cm (take pi = 22/7).|30184 cm²|60368 cm²|15092 cm²|616 cm²|Method: A = πr².
+Two angles of a triangle are 67 degrees and 38 degrees. Find the third.|75 degrees|85 degrees|255 degrees|70 degrees|Method: angles add up to 180°.
+Simplify 2⁵ × 2³.|2⁸|4⁸|2⁹|2¹⁵|Add the powers of the same base.
+Find the H.C.F. of 15 and 35.|5|15|1|35|Method: largest common factor.
+Find the L.C.M. of 23 and 27.|621|1|644|1242|Method: a × b ÷ H.C.F..
+Find the 24th term of the A.P. 1, 8, 15, ...|162|169|155|163|Method: a + (n − 1)d.
+Find the 6th term of the G.P. 4, 8, 16, ...|128|256|132|64|Method: arⁿ⁻¹.
+Solve: x² - 5x + 4 = 0|x = 1 or 4|x = -1 or -4|x = 5 or 4|x = 1 or -4|Answer as keyed in the source question set.
+If x + y = 16 and x - y = 6, find x.|11|12|16|5|Answer as keyed in the source question set.
+A car travels 280 km in 8 hours. Find its average speed.|35 km/h|45 km/h|40 km/h|25 km/h|Method: distance ÷ time.
+A bag has 2 red and 6 blue balls. One is picked at random. Find the probability that it is red.|1/4|1/8|1/3|3/4|Answer as keyed in the source question set.
+An article bought for ₦1500 is sold for ₦2250. Find the percentage profit.|50%|45%|55%|100%|Method: profit ÷ cost × 100.
+Share ₦264 in the ratio 1:7. What is the first share?|₦33|₦137|₦43|₦231|Method: total × first part ÷ sum of parts.
+If y = 7x⁴, find dy/dx at x = 4.|1792|448|256|1799|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Solve for x: 9x + 18 = 108|10|11|9|12|Answer as keyed in the source question set.
+Find 60% of 680.|408|418|413|406|Method: percentage × number ÷ 100.
+Find the simple interest on ₦4,500 at 10% per annum for 4 years.|₦1,800|₦3,600|₦6,300|₦1,845|Method: I = PRT ÷ 100.
+Find the mean of 19, 30, 8, 28, 20.|21|22|20|23|Method: sum ÷ number of values.
+Find the median of 10, 28, 9, 27, 30.|27|28|10|9|Method: the middle value after sorting.
+Find the area of a rectangle 13 cm long and 5 cm wide.|65 cm²|78 cm²|60 cm²|36 cm²|Method: length × width.
+Two angles of a triangle are 62 degrees and 34 degrees. Find the third.|84 degrees|264 degrees|94 degrees|79 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 15 cm and 36 cm. Find the hypotenuse.|39 cm|37 cm|40 cm|51 cm|Method: c² = a² + b².
+Simplify 2³ × 2⁴.|2⁷|2⁸|4⁷|2¹²|Add the powers of the same base.
+Evaluate log₃ 81.|4|3|6|5|Answer as keyed in the source question set.
+Find the H.C.F. of 35 and 15.|5|1|35|15|Method: largest common factor.
+Find the L.C.M. of 27 and 7.|189|1|216|378|Method: a × b ÷ H.C.F..
+Evaluate 1/5 + 1/8.|13/40|2/13|7/20|1/40|Answer as keyed in the source question set.
+Find the 13th term of the A.P. 3, 8, 13, ...|63|64|68|58|Method: a + (n − 1)d.
+Solve: x² - 11x + 28 = 0|x = 4 or 7|x = 4 or -7|x = -4 or -7|x = 11 or 28|Answer as keyed in the source question set.
+If x + y = 22 and x - y = 10, find x.|16|22|6|17|Answer as keyed in the source question set.
+A car travels 287 km in 7 hours. Find its average speed.|41 km/h|51 km/h|31 km/h|46 km/h|Method: distance ÷ time.
+A bag has 4 red and 2 blue balls. One is picked at random. Find the probability that it is red.|2/3|1/6|2|1/3|Answer as keyed in the source question set.
+An article bought for ₦1150 is sold for ₦1725. Find the percentage profit.|50%|100%|55%|45%|Method: profit ÷ cost × 100.
+Share ₦550 in the ratio 4:7. What is the first share?|₦200|₦50|₦210|₦350|Method: total × first part ÷ sum of parts.
+If y = 2x⁶, find dy/dx at x = 3.|2916|1458|2918|486|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Find the sum of interior angles of a polygon with 13 sides.|1980 degrees|360 degrees|1800 degrees|2340 degrees|Method: (n − 2) × 180°.
+Solve for x: 11x + 17 = 83|6|7|5|8|Answer as keyed in the source question set.
+Find 10% of 180.|18|23|28|16|Method: percentage × number ÷ 100.
+Find the simple interest on ₦4,500 at 3% per annum for 2 years.|₦270|₦315|₦540|₦4,770|Method: I = PRT ÷ 100.
+Find the mean of 10, 10, 3, 30, 27.|16|15|18|17|Method: sum ÷ number of values.
+Find the median of 13, 19, 10, 29, 45.|19|29|13|10|Method: the middle value after sorting.
+Find the area of a rectangle 11 cm long and 15 cm wide.|165 cm²|176 cm²|52 cm²|150 cm²|Method: length × width.
+Find the circumference of a circle of radius 21 cm (take pi = 22/7).|132 cm|1386 cm|139 cm|66 cm|Method: C = 2πr.
+Find the area of a circle of radius 63 cm (take pi = 22/7).|12474 cm²|6237 cm²|24948 cm²|396 cm²|Method: A = πr².
+Two angles of a triangle are 67 degrees and 66 degrees. Find the third.|47 degrees|227 degrees|42 degrees|57 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 21 cm and 72 cm. Find the hypotenuse.|75 cm|73 cm|93 cm|76 cm|Method: c² = a² + b².
+Simplify 2⁴ × 2².|2⁶|2⁸|2⁷|4⁶|Add the powers of the same base.
+Find the H.C.F. of 20 and 8.|4|1|8|20|Method: largest common factor.
+Find the L.C.M. of 24 and 6.|24|288|6|48|Method: a × b ÷ H.C.F..
+Evaluate 1/8 + 1/4.|3/8|13/32|1/6|1/32|Answer as keyed in the source question set.
+Find the 10th term of the A.P. 2, 7, 12, ...|47|48|52|42|Method: a + (n − 1)d.
+Solve: x² - 7x + 6 = 0|x = 1 or 6|x = 7 or 6|x = -1 or -6|x = 1 or -6|Answer as keyed in the source question set.
+If x + y = 29 and x - y = 15, find x.|22|29|7|23|Answer as keyed in the source question set.
+A car travels 384 km in 6 hours. Find its average speed.|64 km/h|54 km/h|69 km/h|74 km/h|Method: distance ÷ time.
+An article bought for ₦1750 is sold for ₦2100. Find the percentage profit.|20%|15%|40%|25%|Method: profit ÷ cost × 100.
+Share ₦63 in the ratio 1:2. What is the first share?|₦21|₦31|₦42|₦36|Method: total × first part ÷ sum of parts.
+If y = 2x⁴, find dy/dx at x = 2.|64|66|16|32|dy/dx = c·n·xⁿ⁻¹, then substitute x.
+Solve for x: 12x + 17 = 89|6|5|7|8|Answer as keyed in the source question set.
+Find the simple interest on ₦8,000 at 10% per annum for 3 years.|₦2,400|₦4,800|₦10,400|₦2,480|Method: I = PRT ÷ 100.
+Find the mean of 10, 13, 27, 2, 13.|13|12|15|14|Method: sum ÷ number of values.
+Find the median of 4, 2, 3, 48, 34.|4|3|2|48|Method: the middle value after sorting.
+Find the area of a rectangle 20 cm long and 9 cm wide.|180 cm²|171 cm²|200 cm²|58 cm²|Method: length × width.
+Find the circumference of a circle of radius 63 cm (take pi = 22/7).|396 cm|198 cm|12474 cm|403 cm|Method: C = 2πr.
+Find the area of a circle of radius 56 cm (take pi = 22/7).|9856 cm²|19712 cm²|4928 cm²|352 cm²|Method: A = πr².
+Two angles of a triangle are 50 degrees and 58 degrees. Find the third.|72 degrees|82 degrees|252 degrees|67 degrees|Method: angles add up to 180°.
+A right-angled triangle has shorter sides 12 cm and 16 cm. Find the hypotenuse.|20 cm|28 cm|21 cm|18 cm|Method: c² = a² + b².
+Simplify 5⁶ × 5⁵.|5¹¹|5¹²|5³⁰|25¹¹|Add the powers of the same base.
+Evaluate log₅ 125.|3|5|2|4|Answer as keyed in the source question set.
+Find the H.C.F. of 30 and 18.|6|18|1|30|Method: largest common factor.
+Find the L.C.M. of 30 and 26.|390|420|2|1560|Method: a × b ÷ H.C.F..
+Evaluate 1/7 + 1/8.|15/56|2/7|1/56|2/15|Answer as keyed in the source question set.
+Find the 19th term of the A.P. 3, 11, 19, ...|147|155|148|139|Method: a + (n − 1)d.
+#General Knowledge & CBT Rules
+Katsina State was created in|1987|1976|1991|1967|It was created on 23 September 1987.
+How many LGAs are in Katsina State?|34|27|44|23|Katsina has 34 local government areas.
+Katsina shares an international border with|Niger Republic|Chad|Cameroon|Benin|Niger lies to the north.
+The River Niger and River Benue meet at|Lokoja|Makurdi|Onitsha|Jebba|Lokoja is in Kogi State.
+The body that registers teachers in Nigeria is|TRCN|NECO|JAMB|NAFDAC|Teachers Registration Council of Nigeria.
+NCE stands for|Nigeria Certificate in Education|National College of Education|Nigerian Council of Examiners|National Certificate Exam|A basic professional teaching qualification.
+On a difficult CBT question, it is best to|Flag it, choose your best answer and return later|Spend ten minutes on it|Close the browser|Ask your neighbour|Protect your time for the easier items.
+Before submitting a CBT test you should|Review flagged and unanswered questions|Refresh repeatedly|Switch off the computer|Change every answer|Use remaining time to check.
+Phones in an examination hall should be|Handled as the official rules direct, never used|Used as calculators|Kept on the desk|Shared with others|Unauthorised devices can lead to disqualification.
+#Chemistry
+The smallest particle of an element that takes part in a chemical reaction is|an atom|a molecule|a mixture|a compound|Answer as keyed in the source question set.
+Which subatomic particle carries a negative charge?|Electron|Neutron|Nucleus|Proton|Answer as keyed in the source question set.
+Which particle has no electric charge?|Neutron|Electron|Cation|Proton|Answer as keyed in the source question set.
+The mass number of an atom is the sum of its|protons and neutrons|protons and electrons|neutrons and electrons|electrons only|Answer as keyed in the source question set.
+Atoms of the same element with different mass numbers are called|isotopes|isobars|allotropes|isomers|Answer as keyed in the source question set.
+Diamond and graphite are examples of|allotropes|isotopes|isomers|alloys|Answer as keyed in the source question set.
+Who proposed the nuclear model of the atom?|Rutherford|Dalton|Thomson|Mendeleev|Answer as keyed in the source question set.
+Who discovered the electron?|J. J. Thomson|John Dalton|Niels Bohr|James Chadwick|Answer as keyed in the source question set.
+Who discovered the neutron?|James Chadwick|Ernest Rutherford|J. J. Thomson|Robert Millikan|Answer as keyed in the source question set.
+The maximum number of electrons in the L shell is|8|2|32|18|Answer as keyed in the source question set.
+Modern periodic table elements are arranged in order of increasing|atomic number|atomic mass|density|neutron number|Answer as keyed in the source question set.
+Group 1 elements are known as|alkali metals|noble gases|halogens|alkaline earth metals|Answer as keyed in the source question set.
+Group 2 elements are known as|alkaline earth metals|halogens|alkali metals|transition metals|Answer as keyed in the source question set.
+Group 17 elements are called|halogens|lanthanides|noble gases|alkali metals|Answer as keyed in the source question set.
+Which of these is a noble gas?|Argon|Oxygen|Nitrogen|Chlorine|Answer as keyed in the source question set.
+Which of these is the most electronegative element?|Fluorine|Chlorine|Oxygen|Sodium|Answer as keyed in the source question set.
+A bond formed by transfer of electrons is|ionic|metallic|hydrogen|covalent|Answer as keyed in the source question set.
+A bond formed by sharing of electrons is|covalent|metallic|van der Waals|ionic|Answer as keyed in the source question set.
+Which compound is ionic?|NaCl|H2O|CO2|CH4|Answer as keyed in the source question set.
+The shape of a methane molecule is|tetrahedral|linear|trigonal planar|pyramidal|Answer as keyed in the source question set.
+The shape of a carbon(IV) oxide molecule is|linear|bent|tetrahedral|pyramidal|Answer as keyed in the source question set.
+The unusually high boiling point of water is due to|hydrogen bonding|metallic bonding|ionic bonding|its low molar mass|Answer as keyed in the source question set.
+Avogadro's number is approximately|6.02 × 10²³|3.0 x 108|1.6 x 10-19|6.02 x 10-23|Answer as keyed in the source question set.
+The volume of one mole of a gas at s.t.p. is|22.4 dm³|2.24 dm³|11.2 dm³|24.4 cm³|Answer as keyed in the source question set.
+Boyle's law relates the volume of a gas to its|pressure at constant temperature|mass at constant volume|temperature at constant pressure|density at zero pressure|Answer as keyed in the source question set.
+Charles' law states that at constant pressure, volume is proportional to|absolute temperature|molar mass|pressure|density|Answer as keyed in the source question set.
+0 degrees Celsius is equal to|273 K|100 K|373 K|0 K|Answer as keyed in the source question set.
+Which gas diffuses fastest?|Hydrogen|Carbon(IV) oxide|Oxygen|Nitrogen|Answer as keyed in the source question set.
+The change from solid directly to gas is called|sublimation|evaporation|melting|condensation|Answer as keyed in the source question set.
+Which substance sublimes when heated?|Iodine|Copper|Sand|Sodium chloride|Answer as keyed in the source question set.
+A mixture of sand and water is best separated by|filtration|sublimation|chromatography|distillation|Answer as keyed in the source question set.
+Pure water is obtained from salt solution by|distillation|decantation|sieving|filtration|Answer as keyed in the source question set.
+The components of black ink are separated by|chromatography|magnetisation|sublimation|filtration|Answer as keyed in the source question set.
+Crude oil is separated into its parts by|fractional distillation|filtration|evaporation|crystallisation|Answer as keyed in the source question set.
+A mixture of iron filings and sulphur can be separated using|a magnet|a condenser|a burette|a filter paper|Answer as keyed in the source question set.
+Two immiscible liquids are separated using|a separating funnel|a thermometer|a pipette|a beaker|Answer as keyed in the source question set.
+An acid turns blue litmus paper|red|green|colourless|yellow|Answer as keyed in the source question set.
+The pH of a neutral solution at 25 degrees Celsius is|7|14|0|1|Answer as keyed in the source question set.
+A solution with pH 2 is|strongly acidic|neutral|weakly basic|strongly basic|Answer as keyed in the source question set.
+Which is a strong acid?|HCl|CH3COOH|H2CO3|Citric acid|Answer as keyed in the source question set.
+The reaction between an acid and a base is called|neutralisation|reduction|decomposition|hydrolysis|Answer as keyed in the source question set.
+Phenolphthalein in alkaline solution is|pink|blue|colourless|orange|Answer as keyed in the source question set.
+The acid present in vinegar is|ethanoic acid|citric acid|lactic acid|methanoic acid|Answer as keyed in the source question set.
+The acid present in car batteries is|tetraoxosulphate(VI) acid|trioxonitrate(V) acid|ethanoic acid|hydrochloric acid|Answer as keyed in the source question set.
+Oxidation is the|loss of electrons|gain of electrons|loss of oxygen|gain of hydrogen|Answer as keyed in the source question set.
+Reduction is the|gain of electrons|loss of hydrogen|loss of electrons|gain of oxygen|Answer as keyed in the source question set.
+The oxidation number of oxygen in most compounds is|-2|-1|0|+2|Answer as keyed in the source question set.
+The oxidation number of manganese in KMnO4 is|+7|+4|+6|+2|Answer as keyed in the source question set.
+The oxidation number of sulphur in H2SO4 is|+6|+2|+4|-2|Answer as keyed in the source question set.
+In electrolysis, oxidation takes place at the|anode|electrolyte|cathode|battery|Answer as keyed in the source question set.
+The positive ion in an electrolyte moves to the|cathode|voltmeter|salt bridge|anode|Answer as keyed in the source question set.
+One Faraday is approximately equal to|96,500 C|9,650 C|965,000 C|1,000 C|Answer as keyed in the source question set.
+A catalyst increases reaction rate by|lowering the activation energy|increasing the enthalpy change|raising the activation energy|changing the products|Answer as keyed in the source question set.
+A reaction that releases heat is|exothermic|isothermal|reversible only|endothermic|Answer as keyed in the source question set.
+For an endothermic reaction, the enthalpy change is|positive|undefined|negative|zero|Answer as keyed in the source question set.
+Which factor does NOT increase the rate of reaction?|Lowering temperature|Increasing surface area|Adding a catalyst|Increasing concentration|Answer as keyed in the source question set.
+At equilibrium, the forward and backward reaction rates are|equal|zero|infinite|unequal|Answer as keyed in the source question set.
+The Haber process is used to manufacture|ammonia|ethanol|sodium hydroxide|sulphuric acid|Answer as keyed in the source question set.
+The catalyst in the Haber process is|iron|nickel|platinum only|vanadium(V) oxide|Answer as keyed in the source question set.
+The catalyst in the Contact process is|vanadium(V) oxide|iron|copper|manganese(IV) oxide|Answer as keyed in the source question set.
+The most abundant gas in the atmosphere is|nitrogen|argon|oxygen|carbon(IV) oxide|Answer as keyed in the source question set.
+The percentage of oxygen in air is about|21%|50%|78%|1%|Answer as keyed in the source question set.
+Which gas turns lime water milky?|Carbon(IV) oxide|Oxygen|Nitrogen|Hydrogen|Answer as keyed in the source question set.
+Which gas rekindles a glowing splint?|Oxygen|Chlorine|Hydrogen|Ammonia|Answer as keyed in the source question set.
+Which gas burns with a pop sound?|Hydrogen|Oxygen|Sulphur(IV) oxide|Carbon(IV) oxide|Answer as keyed in the source question set.
+Which gas turns damp red litmus blue?|Ammonia|Sulphur(IV) oxide|Chlorine|Hydrogen chloride|Answer as keyed in the source question set.
+Which gas bleaches damp litmus paper?|Chlorine|Nitrogen|Methane|Hydrogen|Answer as keyed in the source question set.
+Rusting of iron requires [Chemistry]|water and oxygen|nitrogen and water|water only|oxygen only|Answer as keyed in the source question set.
+Coating iron with zinc is called|galvanising|anodising|smelting|annealing|Answer as keyed in the source question set.
+The main ore of aluminium is|bauxite|malachite|galena|haematite|Answer as keyed in the source question set.
+The main ore of iron is|haematite|bauxite|galena|cassiterite|Answer as keyed in the source question set.
+Tin is extracted mainly from|cassiterite|bauxite|limestone|zinc blende|Answer as keyed in the source question set.
+Aluminium is extracted by|electrolysis|filtration|distillation|heating with carbon|Answer as keyed in the source question set.
+Brass is an alloy of|copper and zinc|iron and carbon|copper and tin|lead and tin|Answer as keyed in the source question set.
+Bronze is an alloy of|copper and tin|aluminium and iron|copper and zinc|lead and antimony|Answer as keyed in the source question set.
+Steel is mainly an alloy of|iron and carbon|zinc and iron|copper and carbon|iron and lead|Answer as keyed in the source question set.
+Which metal is liquid at room temperature?|Mercury|Sodium|Zinc|Lead|Answer as keyed in the source question set.
+Which metal is stored under kerosene?|Sodium|Silver|Iron|Copper|Answer as keyed in the source question set.
+Temporary hardness of water is caused by|calcium hydrogentrioxocarbonate(IV)|calcium tetraoxosulphate(VI)|magnesium chloride|sodium chloride|Answer as keyed in the source question set.
+Temporary hardness can be removed by|boiling|filtering|freezing|decanting|Answer as keyed in the source question set.
+The chemical used to coagulate particles in water treatment is|alum|sodium chloride|charcoal|chlorine|Answer as keyed in the source question set.
+Chlorine is added to drinking water to|kill germs|remove hardness|improve colour|remove sand|Answer as keyed in the source question set.
+The general formula of alkanes is|CnH2n+2|CnH2n|CnH2n-2|CnH2n+1OH|Answer as keyed in the source question set.
+The general formula of alkenes is|CnH2n|CnH2n+2|CnH2n-2|CnHn|Answer as keyed in the source question set.
+The general formula of alkynes is|CnH2n-2|CnH2n+1|CnH2n+2|CnH2n|Answer as keyed in the source question set.
+The first member of the alkane series is|methane|propane|ethane|ethene|Answer as keyed in the source question set.
+The functional group of alkanols is|-OH|-NH2|-COOH|-CHO|Answer as keyed in the source question set.
+The functional group of alkanoic acids is|-COOH|-OH|-CO-|-O-|Answer as keyed in the source question set.
+Alkanoic acids react with alkanols to form|esters|soaps|alkanes|ethers|Answer as keyed in the source question set.
+The alkaline hydrolysis of fats and oils is called|saponification|esterification|polymerisation|cracking|Answer as keyed in the source question set.
+Fermentation of glucose produces ethanol and|carbon(IV) oxide|oxygen|hydrogen|methane|Answer as keyed in the source question set.
+Which compound decolourises bromine water readily?|Ethene|Propane|Methane|Ethane|Answer as keyed in the source question set.
+The breaking of large hydrocarbons into smaller ones is|cracking|polymerisation|esterification|reforming|Answer as keyed in the source question set.
+The monomer of polythene is|ethene|propane|chloroethene|ethyne|Answer as keyed in the source question set.
+Vulcanisation of rubber involves heating it with|sulphur|carbon|chlorine|nitrogen|Answer as keyed in the source question set.
+The formula of benzene is|C6H6|C5H10|C6H12|C6H14|Answer as keyed in the source question set.
+Proteins are made up of|amino acids|glycerol|glucose|fatty acids|Answer as keyed in the source question set.
+Which reagent is used to test for starch?|Iodine solution|Silver trioxonitrate(V)|Litmus|Lime water|Answer as keyed in the source question set.
+Silver trioxonitrate(V) solution is used to test for|chloride ions|ammonium ions|sodium ions|potassium ions|Answer as keyed in the source question set.
+The flame colour of sodium is|golden yellow|green|brick red|lilac|Answer as keyed in the source question set.
+The flame colour of potassium is|lilac|golden yellow|crimson|apple green|Answer as keyed in the source question set.
+A radioactive particle identical to a helium nucleus is|alpha|neutron|gamma|beta|Answer as keyed in the source question set.
+Which radiation has the greatest penetrating power?|Gamma rays|Protons|Beta particles|Alpha particles|Answer as keyed in the source question set.
+The common name for calcium oxide is|quicklime|gypsum|slaked lime|limestone|Answer as keyed in the source question set.
+What is the chemical symbol of Helium?|He|Ne|Ca|Ag|Answer as keyed in the source question set.
+What is the atomic number of Oxygen?|8|7|10|9|Answer as keyed in the source question set.
+Calculate the molar mass of H2O. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|18 g/mol|14 g/mol|34 g/mol|20 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.25 mole(s) of CaO? (molar mass = 56 g/mol)|14 g|70 g|56 g|224 g|Method: moles × molar mass.
+An atom of Potassium has atomic number 19 and mass number 39. How many neutrons does it have?|20|39|22|19|Method: mass number − atomic number.
+What is the electronic configuration of Nitrogen (atomic number 7)?|2,5|2,6|2,4|2,7|Answer as keyed in the source question set.
+What volume does 5 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|112 dm³|4.48 dm³|56 dm³|122 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Lead?|Pb|K|Sn|Cl|Answer as keyed in the source question set.
+What is the atomic number of Helium?|2|3|4|1|Answer as keyed in the source question set.
+Calculate the molar mass of CO2. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|44 g/mol|60 g/mol|40 g/mol|46 g/mol|Answer as keyed in the source question set.
+What is the mass of 2 mole(s) of CuSO4? (molar mass = 159.5 g/mol)|319 g|79.75 g|478.5 g|159.5 g|Method: moles × molar mass.
+An atom of Boron has atomic number 5 and mass number 11. How many neutrons does it have?|6|5|8|11|Method: mass number − atomic number.
+What is the electronic configuration of Lithium (atomic number 3)?|2,1|2,2|2|2,3|Answer as keyed in the source question set.
+What volume does 0.1 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|2.24 dm³|2.44 dm³|1.12 dm³|224 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Boron?|B|Mg|Fe|Be|Answer as keyed in the source question set.
+What is the atomic number of Neon?|10|12|9|11|Answer as keyed in the source question set.
+Calculate the molar mass of NaCl. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|58.5 g/mol|60.5 g/mol|54.5 g/mol|74.5 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.5 mole(s) of CO2? (molar mass = 44 g/mol)|22 g|44 g|66 g|88 g|Method: moles × molar mass.
+An atom of Lithium has atomic number 3 and mass number 7. How many neutrons does it have?|4|3|7|6|Method: mass number − atomic number.
+What is the electronic configuration of Calcium (atomic number 20)?|2,8,8,2|2,8,8,4|2,8,8,3|2,8,8,1|Answer as keyed in the source question set.
+What volume does 0.5 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|11.2 dm³|5.6 dm³|44.8 dm³|12.2 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Hydrogen?|H|P|S|F|Answer as keyed in the source question set.
+What is the atomic number of Nitrogen?|7|6|8|9|Answer as keyed in the source question set.
+Calculate the molar mass of H2SO4. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|98 g/mol|114 g/mol|100 g/mol|94 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.5 mole(s) of O2? (molar mass = 32 g/mol)|16 g|32 g|64 g|48 g|Method: moles × molar mass.
+What is the electronic configuration of Boron (atomic number 5)?|2,3|2,4|2,5|2,2|Answer as keyed in the source question set.
+What volume does 4 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|89.6 dm³|97.6 dm³|44.8 dm³|5.6 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Lithium?|Li|Au|F|Hg|Answer as keyed in the source question set.
+What is the atomic number of Magnesium?|12|14|11|13|Answer as keyed in the source question set.
+Calculate the molar mass of NaOH. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|40 g/mol|42 g/mol|56 g/mol|36 g/mol|Answer as keyed in the source question set.
+What is the mass of 2 mole(s) of H2O? (molar mass = 18 g/mol)|36 g|18 g|9 g|54 g|Method: moles × molar mass.
+An atom of Chlorine has atomic number 17 and mass number 35. How many neutrons does it have?|18|35|20|17|Method: mass number − atomic number.
+What is the electronic configuration of Argon (atomic number 18)?|2,8,8|2,8,7|2,8,8,2|2,8,8,1|Answer as keyed in the source question set.
+What volume does 3 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|67.2 dm³|33.6 dm³|7.47 dm³|73.2 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Iron?|Fe|S|Cu|Li|Answer as keyed in the source question set.
+What is the atomic number of Lithium?|3|4|2|5|Answer as keyed in the source question set.
+Calculate the molar mass of CaCO3. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|100 g/mol|102 g/mol|116 g/mol|96 g/mol|Answer as keyed in the source question set.
+What is the mass of 2 mole(s) of NaOH? (molar mass = 40 g/mol)|80 g|20 g|40 g|120 g|Method: moles × molar mass.
+What volume does 2 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|44.8 dm³|48.8 dm³|11.2 dm³|22.4 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Fluorine?|F|Ag|Zn|Fe|Answer as keyed in the source question set.
+What is the atomic number of Hydrogen?|1|3|2|4|Answer as keyed in the source question set.
+Calculate the molar mass of NH3. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|17 g/mol|13 g/mol|19 g/mol|33 g/mol|Answer as keyed in the source question set.
+What is the mass of 2 mole(s) of C2H5OH? (molar mass = 46 g/mol)|92 g|23 g|138 g|46 g|Method: moles × molar mass.
+What is the chemical symbol of Silicon?|Si|Cu|S|F|Answer as keyed in the source question set.
+What is the atomic number of Carbon?|6|8|7|5|Answer as keyed in the source question set.
+Calculate the molar mass of HCl. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|36.5 g/mol|38.5 g/mol|32.5 g/mol|52.5 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.25 mole(s) of KOH? (molar mass = 56 g/mol)|14 g|224 g|70 g|56 g|Method: moles × molar mass.
+An atom of Magnesium has atomic number 12 and mass number 24. How many neutrons does it have?|12|24|11|14|Method: mass number − atomic number.
+What is the electronic configuration of Potassium (atomic number 19)?|2,8,8,1|2,8,8|2,8,8,3|2,8,8,2|Answer as keyed in the source question set.
+What volume does 1.5 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|33.6 dm³|14.93 dm³|16.8 dm³|36.6 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Carbon?|C|P|Pb|Hg|Answer as keyed in the source question set.
+What is the atomic number of Chlorine?|17|16|19|18|Answer as keyed in the source question set.
+Calculate the molar mass of CH4. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|16 g/mol|32 g/mol|12 g/mol|18 g/mol|Answer as keyed in the source question set.
+What is the mass of 2 mole(s) of H2SO4? (molar mass = 98 g/mol)|196 g|98 g|49 g|294 g|Method: moles × molar mass.
+What is the chemical symbol of Mercury?|Hg|Ne|P|H|Answer as keyed in the source question set.
+What is the atomic number of Potassium?|19|20|21|18|Answer as keyed in the source question set.
+Calculate the molar mass of HNO3. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|63 g/mol|79 g/mol|65 g/mol|59 g/mol|Answer as keyed in the source question set.
+What is the mass of 3 mole(s) of Na2CO3? (molar mass = 106 g/mol)|318 g|35.3333 g|424 g|106 g|Method: moles × molar mass.
+An atom of Phosphorus has atomic number 15 and mass number 31. How many neutrons does it have?|16|31|18|15|Method: mass number − atomic number.
+What is the electronic configuration of Fluorine (atomic number 9)?|2,7|2,6|2,8,1|2,8|Answer as keyed in the source question set.
+What is the chemical symbol of Silver?|Ag|K|Li|Hg|Answer as keyed in the source question set.
+What is the atomic number of Calcium?|20|21|22|19|Answer as keyed in the source question set.
+Calculate the molar mass of KOH. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|56 g/mol|72 g/mol|58 g/mol|52 g/mol|Answer as keyed in the source question set.
+What is the mass of 3 mole(s) of HNO3? (molar mass = 63 g/mol)|189 g|21 g|252 g|63 g|Method: moles × molar mass.
+An atom of Silicon has atomic number 14 and mass number 28. How many neutrons does it have?|14|16|28|13|Method: mass number − atomic number.
+What volume does 10 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|224 dm³|112 dm³|244 dm³|2.24 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Aluminium?|Al|Fe|Cl|Pb|Answer as keyed in the source question set.
+What is the atomic number of Boron?|5|6|7|4|Answer as keyed in the source question set.
+Calculate the molar mass of MgO. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|40 g/mol|42 g/mol|36 g/mol|56 g/mol|Answer as keyed in the source question set.
+What is the mass of 3 mole(s) of CH4? (molar mass = 16 g/mol)|48 g|16 g|64 g|5.33333 g|Method: moles × molar mass.
+An atom of Neon has atomic number 10 and mass number 20. How many neutrons does it have?|10|9|12|20|Method: mass number − atomic number.
+What is the chemical symbol of Neon?|Ne|H|Al|C|Answer as keyed in the source question set.
+What is the atomic number of Beryllium?|4|5|6|3|Answer as keyed in the source question set.
+Calculate the molar mass of CaO. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|56 g/mol|52 g/mol|58 g/mol|72 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.25 mole(s) of NaCl? (molar mass = 58.5 g/mol)|14.625 g|73.125 g|58.5 g|234 g|Method: moles × molar mass.
+What is the electronic configuration of Magnesium (atomic number 12)?|2,8,2|2,8,1|2,8,3|2,8,4|Answer as keyed in the source question set.
+What volume does 0.25 mole(s) of a gas occupy at s.t.p.? (molar volume = 22.4 dm³)|5.6 dm³|6.1 dm³|89.6 dm³|2.8 dm³|Method: moles × 22.4 dm³.
+What is the chemical symbol of Sulphur?|S|Al|Si|Mg|Answer as keyed in the source question set.
+What is the atomic number of Sodium?|11|12|10|13|Answer as keyed in the source question set.
+Calculate the molar mass of SO2. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|64 g/mol|66 g/mol|80 g/mol|60 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.5 mole(s) of CaCO3? (molar mass = 100 g/mol)|50 g|100 g|150 g|200 g|Method: moles × molar mass.
+An atom of Aluminium has atomic number 13 and mass number 27. How many neutrons does it have?|14|16|13|27|Method: mass number − atomic number.
+What is the electronic configuration of Aluminium (atomic number 13)?|2,8,3|2,8,5|2,8,2|2,8,4|Answer as keyed in the source question set.
+What is the chemical symbol of Beryllium?|Be|H|N|Zn|Answer as keyed in the source question set.
+What is the atomic number of Fluorine?|9|11|10|8|Answer as keyed in the source question set.
+Calculate the molar mass of C2H5OH. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|46 g/mol|62 g/mol|42 g/mol|48 g/mol|Answer as keyed in the source question set.
+What is the mass of 3 mole(s) of NH3? (molar mass = 17 g/mol)|51 g|5.66667 g|68 g|17 g|Method: moles × molar mass.
+What is the chemical symbol of Magnesium?|Mg|Al|Li|K|Answer as keyed in the source question set.
+What is the atomic number of Silicon?|14|16|15|13|Answer as keyed in the source question set.
+Calculate the molar mass of C6H12O6. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|180 g/mol|182 g/mol|176 g/mol|196 g/mol|Answer as keyed in the source question set.
+What is the mass of 0.5 mole(s) of SO2? (molar mass = 64 g/mol)|32 g|64 g|96 g|128 g|Method: moles × molar mass.
+An atom of Sodium has atomic number 11 and mass number 23. How many neutrons does it have?|12|11|14|23|Method: mass number − atomic number.
+What is the electronic configuration of Carbon (atomic number 6)?|2,4|2,3|2,5|2,6|Answer as keyed in the source question set.
+What is the chemical symbol of Gold?|Au|Pb|Cu|Ne|Answer as keyed in the source question set.
+What is the atomic number of Aluminium?|13|12|14|15|Answer as keyed in the source question set.
+Calculate the molar mass of KNO3. (H=1, C=12, N=14, O=16, Na=23, Mg=24, S=32, Cl=35.5, K=39, Ca=40, Cu=63.5)|101 g/mol|117 g/mol|97 g/mol|103 g/mol|Answer as keyed in the source question set.
+#Physics
+The SI unit of force is the|newton|watt|pascal|joule|Answer as keyed in the source question set.
+The SI unit of energy is the|joule|volt|watt|newton|Answer as keyed in the source question set.
+The SI unit of power is the|watt|joule|ampere|newton|Answer as keyed in the source question set.
+The SI unit of pressure is the|pascal|tesla|hertz|newton|Answer as keyed in the source question set.
+The SI unit of electric current is the|ampere|volt|ohm|coulomb|Answer as keyed in the source question set.
+The SI unit of resistance is the|ohm|farad|volt|henry|Answer as keyed in the source question set.
+The SI unit of frequency is the|hertz|decibel|second|metre|Answer as keyed in the source question set.
+The SI unit of electric charge is the|coulomb|ampere|watt|volt|Answer as keyed in the source question set.
+The SI unit of capacitance is the|farad|weber|henry|ohm|Answer as keyed in the source question set.
+Which is a vector quantity?|Velocity|Speed|Temperature|Mass|Answer as keyed in the source question set.
+Which is a scalar quantity?|Energy|Momentum|Force|Acceleration|Answer as keyed in the source question set.
+Which is a fundamental quantity?|Mass|Speed|Density|Force|Answer as keyed in the source question set.
+The rate of change of velocity is|acceleration|momentum|impulse|displacement|Answer as keyed in the source question set.
+The slope of a distance-time graph gives|speed|acceleration|force|work|Answer as keyed in the source question set.
+The area under a velocity-time graph gives|distance covered|power|momentum|acceleration|Answer as keyed in the source question set.
+Newton's first law is also called the law of|inertia|conservation|gravitation|reaction|Answer as keyed in the source question set.
+Momentum is the product of mass and|velocity|force|acceleration|time|Answer as keyed in the source question set.
+Impulse equals the change in|momentum|energy|velocity only|power|Answer as keyed in the source question set.
+The acceleration due to gravity on Earth is about|9.8 m/s²|0.98 m/s²|6.7 m/s²|98 m/s²|Answer as keyed in the source question set.
+The energy of a body due to its position is|potential energy|heat energy|sound energy|kinetic energy|Answer as keyed in the source question set.
+A device that converts electrical energy to mechanical energy is|an electric motor|a transformer|a battery|a generator|Answer as keyed in the source question set.
+A device that converts mechanical energy to electrical energy is|a generator|a loudspeaker|a motor|a heater|Answer as keyed in the source question set.
+A wheelbarrow is a lever of the [Physics]|second class|third class|first class|fourth class|Answer as keyed in the source question set.
+A pair of scissors is a lever of the|first class|third class|no class|second class|Answer as keyed in the source question set.
+The efficiency of a real machine is always|less than 100%|equal to 100%|greater than 100%|zero|Answer as keyed in the source question set.
+Which instrument measures atmospheric pressure?|Barometer|Ammeter|Hygrometer|Thermometer|Answer as keyed in the source question set.
+Which instrument measures relative humidity?|Hygrometer|Barometer|Altimeter|Hydrometer|Answer as keyed in the source question set.
+Which instrument measures the density of liquids?|Hydrometer|Voltmeter|Manometer|Calorimeter|Answer as keyed in the source question set.
+Heat transfer through a vacuum occurs by|radiation|convection|conduction|evaporation|Answer as keyed in the source question set.
+Heat travels through solids mainly by|conduction|convection|radiation|diffusion|Answer as keyed in the source question set.
+Sound cannot travel through|a vacuum|steel|water|air|Answer as keyed in the source question set.
+Sound waves in air are|longitudinal|electromagnetic|transverse|stationary only|Answer as keyed in the source question set.
+Light waves are|transverse|mechanical|sound waves|longitudinal|Answer as keyed in the source question set.
+The bouncing back of light is called|reflection|diffraction|refraction|dispersion|Answer as keyed in the source question set.
+The splitting of white light into colours is|dispersion|interference|polarisation|reflection|Answer as keyed in the source question set.
+The image formed by a plane mirror is|virtual and upright|virtual and inverted|real and inverted|real and upright|Answer as keyed in the source question set.
+Short-sightedness is corrected with a|concave lens|cylindrical mirror|convex lens|plane mirror|Answer as keyed in the source question set.
+Long-sightedness is corrected with a|convex lens|concave lens|concave mirror|prism|Answer as keyed in the source question set.
+An ammeter is connected in a circuit in|series|reverse only|parallel|any way|Answer as keyed in the source question set.
+A voltmeter is connected in|parallel|series|line with the fuse|the neutral only|Answer as keyed in the source question set.
+A transformer works only with|alternating current|static charge|direct current|batteries|Answer as keyed in the source question set.
+Like magnetic poles|repel|attract|merge|cancel|Answer as keyed in the source question set.
+The purpose of a fuse is to|protect the circuit from excess current|store charge|reduce resistance to zero|increase voltage|Answer as keyed in the source question set.
+A force gives a 19 kg body an acceleration of 8 m/s². Find the force.|152 N|27 N|304 N|162 N|Method: F = ma.
+A body with initial velocity 18 m/s accelerates at 4 m/s² for 5 s. Find the final velocity.|38 m/s|20 m/s|90 m/s|42 m/s|Method: v = u + at.
+A current of 7 A flows through a 28 ohm resistor. Find the voltage.|196 V|1372 V|35 V|206 V|Method: V = IR.
+A force of 32 N moves a body 2 m in its direction. Find the work done.|64 J|34 J|128 J|96 J|Method: W = F × d.
+Find the kinetic energy of a 22 kg object moving at 8 m/s.|704 J|176 J|1408 J|726 J|Method: KE = ½mv².
+A machine does 5700 J of work in 19 s. Find its power.|300 W|30 W|5700 W|319 W|Method: P = W ÷ t.
+Resistors of 19 ohms and 8 ohms are connected in series. Find the total resistance.|27 ohms|152 ohms|11 ohms|32 ohms|Method: add series resistances.
+A substance has mass 45 g and volume 15 cm³. Find its density.|3 g/cm³|4 g/cm³|45 g/cm³|6 g/cm³|Method: mass ÷ volume.
+A wave has frequency 125 Hz and wavelength 6 m. Find its speed.|750 m/s|131 m/s|125 m/s|1500 m/s|Method: v = fλ.
+A force gives a 10 kg body an acceleration of 12 m/s². Find the force.|120 N|240 N|22 N|130 N|Method: F = ma.
+A body with initial velocity 11 m/s accelerates at 5 m/s² for 2 s. Find the final velocity.|21 m/s|10 m/s|26 m/s|22 m/s|Method: v = u + at.
+A current of 4 A flows through a 8 ohm resistor. Find the voltage.|32 V|42 V|12 V|128 V|Method: V = IR.
+A force of 35 N moves a body 15 m in its direction. Find the work done.|525 J|1050 J|50 J|560 J|Method: W = F × d.
+Find the kinetic energy of a 12 kg object moving at 6 m/s.|216 J|228 J|432 J|72 J|Method: KE = ½mv².
+A machine does 1100 J of work in 10 s. Find its power.|110 W|11 W|120 W|1100 W|Method: P = W ÷ t.
+Resistors of 25 ohms and 25 ohms are connected in series. Find the total resistance.|50 ohms|625 ohms|55 ohms|0 ohms|Method: add series resistances.
+A substance has mass 126 g and volume 9 cm³. Find its density.|14 g/cm³|126 g/cm³|28 g/cm³|15 g/cm³|Method: mass ÷ volume.
+A wave has frequency 87 Hz and wavelength 5 m. Find its speed.|435 m/s|87 m/s|92 m/s|870 m/s|Method: v = fλ.
+A force gives a 37 kg body an acceleration of 12 m/s². Find the force.|444 N|49 N|454 N|888 N|Method: F = ma.
+A body with initial velocity 14 m/s accelerates at 2 m/s² for 4 s. Find the final velocity.|22 m/s|8 m/s|56 m/s|24 m/s|Method: v = u + at.
+A current of 4 A flows through a 5 ohm resistor. Find the voltage.|20 V|9 V|30 V|80 V|Method: V = IR.
+A force of 18 N moves a body 18 m in its direction. Find the work done.|324 J|36 J|648 J|342 J|Method: W = F × d.
+Find the kinetic energy of a 16 kg object moving at 10 m/s.|800 J|1600 J|160 J|816 J|Method: KE = ½mv².
+A machine does 1440 J of work in 16 s. Find its power.|90 W|106 W|1440 W|9 W|Method: P = W ÷ t.
+Resistors of 12 ohms and 26 ohms are connected in series. Find the total resistance.|38 ohms|14 ohms|312 ohms|43 ohms|Method: add series resistances.
+A substance has mass 90 g and volume 6 cm³. Find its density.|15 g/cm³|16 g/cm³|30 g/cm³|90 g/cm³|Method: mass ÷ volume.
+A wave has frequency 150 Hz and wavelength 3 m. Find its speed.|450 m/s|153 m/s|150 m/s|900 m/s|Method: v = fλ.
+A force gives a 17 kg body an acceleration of 3 m/s². Find the force.|51 N|61 N|102 N|20 N|Method: F = ma.
+A body with initial velocity 7 m/s accelerates at 4 m/s² for 10 s. Find the final velocity.|47 m/s|51 m/s|40 m/s|70 m/s|Method: v = u + at.
+A current of 3 A flows through a 13 ohm resistor. Find the voltage.|39 V|16 V|49 V|117 V|Method: V = IR.
+A force of 20 N moves a body 13 m in its direction. Find the work done.|260 J|520 J|280 J|33 J|Method: W = F × d.
+Find the kinetic energy of a 10 kg object moving at 11 m/s.|605 J|615 J|110 J|1210 J|Method: KE = ½mv².
+A machine does 160 J of work in 2 s. Find its power.|80 W|8 W|82 W|160 W|Method: P = W ÷ t.
+Resistors of 25 ohms and 29 ohms are connected in series. Find the total resistance.|54 ohms|4 ohms|59 ohms|725 ohms|Method: add series resistances.
+A substance has mass 210 g and volume 15 cm³. Find its density.|14 g/cm³|28 g/cm³|15 g/cm³|210 g/cm³|Method: mass ÷ volume.
+A wave has frequency 200 Hz and wavelength 6 m. Find its speed.|1200 m/s|200 m/s|2400 m/s|206 m/s|Method: v = fλ.
+A force gives a 15 kg body an acceleration of 8 m/s². Find the force.|120 N|23 N|130 N|240 N|Method: F = ma.
+A body with initial velocity 10 m/s accelerates at 4 m/s² for 2 s. Find the final velocity.|18 m/s|22 m/s|20 m/s|8 m/s|Method: v = u + at.
+A current of 9 A flows through a 11 ohm resistor. Find the voltage.|99 V|20 V|891 V|109 V|Method: V = IR.
+A force of 41 N moves a body 13 m in its direction. Find the work done.|533 J|54 J|574 J|1066 J|Method: W = F × d.
+Find the kinetic energy of a 6 kg object moving at 12 m/s.|432 J|438 J|72 J|864 J|Method: KE = ½mv².
+A machine does 3240 J of work in 18 s. Find its power.|180 W|3240 W|198 W|18 W|Method: P = W ÷ t.
+Resistors of 22 ohms and 27 ohms are connected in series. Find the total resistance.|49 ohms|594 ohms|54 ohms|5 ohms|Method: add series resistances.
+A substance has mass 40 g and volume 10 cm³. Find its density.|4 g/cm³|40 g/cm³|8 g/cm³|5 g/cm³|Method: mass ÷ volume.
+A wave has frequency 73 Hz and wavelength 5 m. Find its speed.|365 m/s|730 m/s|73 m/s|78 m/s|Method: v = fλ.
+A force gives a 27 kg body an acceleration of 12 m/s². Find the force.|324 N|648 N|334 N|39 N|Method: F = ma.
+A body with initial velocity 16 m/s accelerates at 5 m/s² for 6 s. Find the final velocity.|46 m/s|30 m/s|51 m/s|96 m/s|Method: v = u + at.
+A current of 2 A flows through a 7 ohm resistor. Find the voltage.|14 V|24 V|28 V|9 V|Method: V = IR.
+A force of 7 N moves a body 15 m in its direction. Find the work done.|105 J|22 J|210 J|112 J|Method: W = F × d.
+Find the kinetic energy of a 24 kg object moving at 9 m/s.|972 J|216 J|996 J|1944 J|Method: KE = ½mv².
+A machine does 3400 J of work in 17 s. Find its power.|200 W|3400 W|217 W|20 W|Method: P = W ÷ t.
+Resistors of 2 ohms and 4 ohms are connected in series. Find the total resistance.|6 ohms|11 ohms|2 ohms|8 ohms|Method: add series resistances.
+A substance has mass 288 g and volume 16 cm³. Find its density.|18 g/cm³|19 g/cm³|36 g/cm³|288 g/cm³|Method: mass ÷ volume.
+A wave has frequency 124 Hz and wavelength 3 m. Find its speed.|372 m/s|744 m/s|124 m/s|127 m/s|Method: v = fλ.
+A force gives a 8 kg body an acceleration of 5 m/s². Find the force.|40 N|13 N|50 N|80 N|Method: F = ma.
+A body with initial velocity 6 m/s accelerates at 3 m/s² for 10 s. Find the final velocity.|36 m/s|30 m/s|39 m/s|60 m/s|Method: v = u + at.
+A current of 3 A flows through a 29 ohm resistor. Find the voltage.|87 V|32 V|261 V|97 V|Method: V = IR.
+#Technical Studies
+Which instrument is used to draw circles?|Compass|T-square|Set square|Protractor|Answer as keyed in the source question set.
+Which instrument is used to measure angles?|Protractor|Compass|French curve|Divider|Answer as keyed in the source question set.
+Which instrument is used to draw horizontal lines on a drawing board?|T-square|Protractor|Divider|Eraser|Answer as keyed in the source question set.
+A divider is mainly used to|transfer measurements|shade drawings|measure angles|draw circles in ink|Answer as keyed in the source question set.
+French curves are used to draw|irregular curves|right angles|parallel lines|straight lines|Answer as keyed in the source question set.
+The most suitable pencil for construction lines is|2H|4B|6B|2B|Answer as keyed in the source question set.
+The softest of these pencils is|6B|2H|HB|4H|Answer as keyed in the source question set.
+The size of an A4 drawing sheet in mm is|210 x 297|297 x 420|148 x 210|420 x 594|Answer as keyed in the source question set.
+Which paper size is the largest?|A0|A3|A1|A4|Answer as keyed in the source question set.
+Hidden edges in drawing are shown with|short dashed lines|wavy lines|chain lines|continuous thick lines|Answer as keyed in the source question set.
+Centre lines are represented by|long and short dash chain lines|thick continuous lines|dotted circles|zigzag lines|Answer as keyed in the source question set.
+An angle of 90 degrees is called a|right angle|acute angle|reflex angle|obtuse angle|Answer as keyed in the source question set.
+In isometric drawing, the receding axes are inclined at|30 degrees|90 degrees|45 degrees|60 degrees|Answer as keyed in the source question set.
+In cabinet oblique drawing, depth is usually drawn at|half size|double size|full size|one-third size|Answer as keyed in the source question set.
+The view seen from the top of an object is the|plan|end elevation|section|front elevation|Answer as keyed in the source question set.
+Which tool is used to drive nails?|Claw hammer|Screwdriver|Mallet|Spanner|Answer as keyed in the source question set.
+Which tool is used to strike a wood chisel?|Mallet|Sledge hammer|Ball-pein hammer|Pincers|Answer as keyed in the source question set.
+Which saw is used to cut along the grain of wood?|Rip saw|Coping saw|Cross-cut saw|Hacksaw|Answer as keyed in the source question set.
+Which saw is used to cut across the grain?|Cross-cut saw|Bow saw for metal|Hacksaw|Rip saw|Answer as keyed in the source question set.
+Which saw is used to cut metal?|Hacksaw|Coping saw|Tenon saw|Rip saw|Answer as keyed in the source question set.
+Curves in thin wood are cut with a|coping saw|hacksaw|tenon saw|rip saw|Answer as keyed in the source question set.
+Which tool smooths wood surfaces?|Jack plane|Try square|Bradawl|Auger|Answer as keyed in the source question set.
+A try square is used to test|squareness of an edge|the depth of a hole only|electric current|the hardness of wood|Answer as keyed in the source question set.
+A marking gauge is used to|mark lines parallel to an edge|cut joints|drive screws|measure weight|Answer as keyed in the source question set.
+A spirit level is used to check|horizontal and vertical surfaces|thickness of wire|temperature|voltage|Answer as keyed in the source question set.
+A plumb bob is used to check|verticality|angles of 45 degrees|flatness of paper|hardness|Answer as keyed in the source question set.
+A trowel is used mainly by a|mason|tailor|electrician|welder|Answer as keyed in the source question set.
+The main constituents of concrete are cement, sand, gravel and|water|oil|paint|lime only|Answer as keyed in the source question set.
+The mixture of cement, sand and water is called|mortar|asphalt|grout oil|concrete|Answer as keyed in the source question set.
+The process of keeping concrete moist to gain strength is|curing|compacting|batching|screeding|Answer as keyed in the source question set.
+The test for the workability of fresh concrete is the|slump test|flame test|bending test|impact test|Answer as keyed in the source question set.
+The lowest part of a building that transfers load to the ground is the|foundation|lintel|roof truss|parapet|Answer as keyed in the source question set.
+A horizontal member over a door or window opening is a|lintel|column|rafter|sill|Answer as keyed in the source question set.
+A brick laid with its short face showing is a|header|quoin|closer only|stretcher|Answer as keyed in the source question set.
+A brick laid with its long face showing is a|stretcher|header|frog|bat|Answer as keyed in the source question set.
+Which is a hardwood?|Mahogany|Fir|Cedar|Pine|Answer as keyed in the source question set.
+The process of drying timber is called|seasoning|annealing|curing only|tempering|Answer as keyed in the source question set.
+A joint commonly used in drawer construction is|dovetail|scarf|butt|bridle|Answer as keyed in the source question set.
+Which metal is ferrous?|Cast iron|Zinc|Copper|Aluminium|Answer as keyed in the source question set.
+Which metal is non-ferrous?|Copper|Cast iron|Wrought iron|Mild steel|Answer as keyed in the source question set.
+The heating and slow cooling of metal to soften it is|annealing|hardening|forging|quenching|Answer as keyed in the source question set.
+Joining metals by melting them together is|welding|filing|riveting|bolting|Answer as keyed in the source question set.
+Soft solder is mainly an alloy of|tin and lead|copper and zinc|zinc and aluminium|iron and carbon|Answer as keyed in the source question set.
+A file is used to|shape and smooth metal|measure current|cut glass|drive nails|Answer as keyed in the source question set.
+A centre punch is used to [Technical Studies]|mark a point before drilling|bend sheet metal|tighten nuts|cut thread|Answer as keyed in the source question set.
+Internal threads are cut using a|tap|scriber|reamer|die|Answer as keyed in the source question set.
+External threads are cut using a|die|drill|punch|tap|Answer as keyed in the source question set.
+A precise instrument for measuring small diameters is the|micrometer screw gauge|measuring tape|try square|metre rule|Answer as keyed in the source question set.
+Which tool is used to tighten nuts?|Spanner|Trowel|Chisel|Plane|Answer as keyed in the source question set.
+The device that protects a circuit from overload is a|circuit breaker|ceiling rose|lamp holder|switch socket|Answer as keyed in the source question set.
+The colour of the earth wire in the modern standard is|green and yellow|brown|blue|red|Answer as keyed in the source question set.
+The colour of the neutral wire in the modern standard is|blue|black and white|brown|green and yellow|Answer as keyed in the source question set.
+The colour of the live wire in the modern standard is|brown|yellow|blue|green|Answer as keyed in the source question set.
+Which material is a good conductor?|Copper|Glass|Dry wood|Rubber|Answer as keyed in the source question set.
+Which material is an insulator?|PVC|Aluminium|Silver|Iron|Answer as keyed in the source question set.
+A multimeter can measure|voltage, current and resistance|pressure only|speed only|mass and volume|Answer as keyed in the source question set.
+In a four-stroke engine, the order of strokes is|intake, compression, power, exhaust|compression, intake, exhaust, power|power, intake, exhaust, compression|intake, power, compression, exhaust|Answer as keyed in the source question set.
+The part of a petrol engine that produces the spark is the|spark plug|radiator|carburettor|piston ring|Answer as keyed in the source question set.
+A diesel engine ignites fuel by|heat of compression|a spark plug|a match flame|the battery directly|Answer as keyed in the source question set.
+The radiator of a car is used for|cooling the engine|charging the battery|lubrication|braking|Answer as keyed in the source question set.
+The main purpose of engine oil is|lubrication|steering|ignition|combustion|Answer as keyed in the source question set.
+The first aid equipment for a small electrical fire is a|CO2 extinguisher|wet cloth|bucket of water|fuel can|Answer as keyed in the source question set.
+Which is personal protective equipment?|Safety goggles|Drawing board|Bench vice|Anvil|Answer as keyed in the source question set.
+An anvil is used in|forging|painting|plumbing|wiring|Answer as keyed in the source question set.
+A tool used to hold work firmly on a bench is a|vice|scriber|float|gimlet|Answer as keyed in the source question set.
+Pipes are commonly joined in a straight line using a|socket (coupling)|trap|stop cock|tee|Answer as keyed in the source question set.
+The bend under a sink that stops foul smell is a|trap|union|nipple|elbow valve|Answer as keyed in the source question set.
+Find the complement of an angle of 71 degrees.|19 degrees|109 degrees|71 degrees|29 degrees|Method: 90° − angle.
+Find the supplement of an angle of 68 degrees.|112 degrees|22 degrees|292 degrees|68 degrees|Method: 180° − angle.
+Using a scale of 1:10, what drawing length represents an actual length of 200 mm?|20 mm|2000 mm|30 mm|40 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 10 sides?|36 degrees|18 degrees|144 degrees|51 degrees|Method: 360° ÷ number of sides.
+Find the complement of an angle of 31 degrees.|59 degrees|149 degrees|31 degrees|69 degrees|Method: 90° − angle.
+Find the supplement of an angle of 82 degrees.|98 degrees|82 degrees|8 degrees|278 degrees|Method: 180° − angle.
+Using a scale of 1:50, what drawing length represents an actual length of 4500 mm?|90 mm|180 mm|225000 mm|100 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 6 sides?|60 degrees|120 degrees|75 degrees|30 degrees|Method: 360° ÷ number of sides.
+Find the complement of an angle of 56 degrees.|34 degrees|56 degrees|44 degrees|124 degrees|Method: 90° − angle.
+Find the supplement of an angle of 45 degrees.|135 degrees|145 degrees|45 degrees|315 degrees|Method: 180° − angle.
+Using a scale of 1:100, what drawing length represents an actual length of 8000 mm?|80 mm|800000 mm|90 mm|160 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 3 sides?|120 degrees|35 degrees|135 degrees|60 degrees|Method: 360° ÷ number of sides.
+Find the complement of an angle of 21 degrees.|69 degrees|79 degrees|159 degrees|21 degrees|Method: 90° − angle.
+Find the supplement of an angle of 21 degrees.|159 degrees|21 degrees|339 degrees|69 degrees|Method: 180° − angle.
+Using a scale of 1:20, what drawing length represents an actual length of 3000 mm?|150 mm|60000 mm|300 mm|160 mm|Method: actual length ÷ scale factor.
+Find the complement of an angle of 68 degrees.|22 degrees|112 degrees|68 degrees|32 degrees|Method: 90° − angle.
+Find the supplement of an angle of 134 degrees.|46 degrees|44 degrees|226 degrees|134 degrees|Method: 180° − angle.
+Using a scale of 1:10, what drawing length represents an actual length of 150 mm?|15 mm|25 mm|1500 mm|30 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 8 sides?|45 degrees|22 degrees|135 degrees|60 degrees|Method: 360° ÷ number of sides.
+Find the complement of an angle of 29 degrees.|61 degrees|71 degrees|29 degrees|151 degrees|Method: 90° − angle.
+Find the supplement of an angle of 50 degrees.|130 degrees|50 degrees|40 degrees|310 degrees|Method: 180° − angle.
+Using a scale of 1:2, what drawing length represents an actual length of 80 mm?|40 mm|160 mm|50 mm|80 mm|Method: actual length ÷ scale factor.
+Find the complement of an angle of 74 degrees.|16 degrees|106 degrees|74 degrees|26 degrees|Method: 90° − angle.
+Find the supplement of an angle of 39 degrees.|141 degrees|39 degrees|51 degrees|321 degrees|Method: 180° − angle.
+Using a scale of 1:10, what drawing length represents an actual length of 900 mm?|90 mm|9000 mm|100 mm|180 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 5 sides?|72 degrees|108 degrees|36 degrees|87 degrees|Method: 360° ÷ number of sides.
+Find the complement of an angle of 43 degrees.|47 degrees|137 degrees|43 degrees|57 degrees|Method: 90° − angle.
+Find the supplement of an angle of 86 degrees.|94 degrees|274 degrees|86 degrees|4 degrees|Method: 180° − angle.
+Using a scale of 1:100, what drawing length represents an actual length of 1000 mm?|10 mm|1000 mm|20 mm|100000 mm|Method: actual length ÷ scale factor.
+Find the complement of an angle of 55 degrees.|35 degrees|125 degrees|45 degrees|55 degrees|Method: 90° − angle.
+Find the supplement of an angle of 109 degrees.|71 degrees|251 degrees|19 degrees|109 degrees|Method: 180° − angle.
+Using a scale of 1:5, what drawing length represents an actual length of 75 mm?|15 mm|375 mm|30 mm|25 mm|Method: actual length ÷ scale factor.
+What is the exterior angle of a regular polygon with 9 sides?|40 degrees|55 degrees|140 degrees|20 degrees|Method: 360° ÷ number of sides.
+</script>
+<script>
+const KEY="fj_katsina_cbt_v1",LETTERS=["A","B","C","D"],$=id=>document.getElementById(id),B={};let subj;
+$("bank").textContent.trim().split("\n").forEach(l=>{if(l[0]=="#"){subj=l.slice(1).trim();return}const[q,a,b,c,d,x]=l.split("|");B[q]={q,a,o:[a,b,c,d],x,s:subj}});
+const subjects=[...new Set(Object.values(B).map(v=>v.s))];
+let S={cur:null,hist:[]};
+const clean=d=>{if(!d||!Array.isArray(d.hist))return null;const c=d.cur;if(c&&!(Array.isArray(c.ids)&&c.ids.every(i=>B[i]&&c.opts[i])&&c.ids[c.n]&&c.ans&&c.flag))d.cur=null;return d};
+try{S=clean(JSON.parse(localStorage.getItem(KEY)))||S}catch(e){}
+let noStore=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){noStore=true}};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const counts={};Object.values(B).forEach(v=>{counts[v.s]=(counts[v.s]||0)+1});
+$("subj").innerHTML=subjects.map(s=>`<option value="${esc(s)}">${esc(s)} (${counts[s]})</option>`).join("");
+let prevSubj;
+function syncSubj(){const c=S.cur;if(c&&c.mode!="cross"){const s=[...new Set(c.ids.map(i=>B[i].s))];if(s.length==1)$("subj").value=s[0]}prevSubj=$("subj").value}
+function start(mode){
+ if(S.cur&&!S.cur.done&&!confirm("Replace the unfinished session?"))return;
+ const f=$("subj").value;let ids=Object.keys(B);
+ if(mode=="cross"){const g=subjects.map(s=>mix(ids.filter(i=>B[i].s==s)));ids=[];for(let r=0;ids.length<60&&g.some(x=>r<x.length);r++)g.forEach(x=>{if(x[r]&&ids.length<60)ids.push(x[r])});ids.sort((a,b)=>subjects.indexOf(B[a].s)-subjects.indexOf(B[b].s))}
+ else{ids=mix(ids.filter(i=>B[i].s==f));if(mode=="subject")ids=ids.slice(0,60)}
+ const opts={};ids.forEach(i=>opts[i]=$("shuf").checked?mix(B[i].o):B[i].o);
+ const mins=Math.min(180,Math.max(5,+$("mins").value||70));
+ S.cur={mode,ids,opts,n:0,ans:{},flag:{},done:false,show:false,t0:Date.now(),fb:mode=="practice"||mode=="study"||$("fbm").checked,label:mode=="cross"?"Cross-subject mock":f+" "+(mode=="subject"?"mock":mode),end:mode=="cross"||mode=="subject"||$("timed").checked?Date.now()+mins*6e4:0};save();draw();
+}
+let tab="All";
+const fbOn=c=>c.fb??(c.mode=="practice"||c.mode=="study");
+const shown=(c,i)=>c.done||(fbOn(c)&&!!c.ans[i]);
+const right=(c,i)=>c.ans[i]==B[i].a;
+const clock=s=>s==null?"not recorded":`${s/60|0}m ${s%60}s`;
+function stats(c){const r=c.ids.filter(i=>right(c,i)).length,n=c.ids.filter(i=>c.ans[i]).length,t=c.ids.length;return{r,w:n-r,u:t-n,t,p:Math.round(r/t*100)}}
+function draw(){
+ const c=S.cur,el=$("app"),sc=$("score");
+ $("hist").innerHTML=(noStore?"<p><b>This browser is not saving. Export before closing.</b></p>":"")+(S.hist.length?"<p><b>Attempts</b><br>"+S.hist.slice(-10).reverse().map(x=>`${esc(x.d)}: ${+x.r}/${+x.t} (${esc(x.m)}${x.s!=null?", "+clock(+x.s):""})`).join("<br>")+"</p>":"");
+ sc.hidden=!c;
+ if(!c){el.innerHTML='<div class="card">Choose a mode above to begin.</div>';return}
+ const k=stats(c),id=c.ids[c.n],v=B[id],at=c.ans[id],rev=shown(c,id)||c.show;
+ sc.innerHTML=fbOn(c)||c.done?`Score: ${k.r} / ${k.t} (${k.p}%) · ✅ Correct ${k.r} · ❌ Wrong ${k.w} · Unanswered ${k.u}`:`Exam mode: score hidden until you submit · Answered ${k.t-k.u} · Unanswered ${k.u}`;
+ let h=`<div class="card"><div class="row m" style="justify-content:space-between"><span><b>Q${c.n+1}/${k.t}</b> · ${esc(v.s)}</span><span id="timer"></span></div><p dir="auto" style="font-size:1.06rem"><b>${esc(v.q)}</b></p>`;
+ if(rev)h+=`<div class="card ${!at?"fl":right(c,id)?"ok":"no"}" role="status" dir="auto"><b>${!at?"Answer: "+esc(v.a):right(c,id)?"✅ Correct!":"❌ Wrong. Correct answer: "+esc(v.a)}</b><br>${esc(v.x)}</div>`;
+ h+=c.opts[id].map((o,n)=>`<button class="opt ${at==o?"sel":""} ${rev&&o==v.a?"ok":rev&&at==o?"no":""}" data-k="${n}" dir="auto"><span class="let">${LETTERS[n]||n+1}</span><span dir="auto">${esc(o)}</span></button>`).join("");
+ h+=`<div class="row" style="margin-top:10px"><button data-go="-1">← Prev</button><button data-go="1">Next →</button><button id="flag" class="${c.flag[id]?"fl":""}">${c.flag[id]?"Unflag ⚑":"Flag"}</button>`;
+ if(c.mode=="study"&&!c.done&&!at)h+=`<button id="rev">${c.show?"Hide":"Show answer"}</button>`;
+ h+=c.done?'<button class="p" id="view">View Results</button>':'<button class="p" id="sub">Submit &amp; View Results</button>';
+ h+='</div></div><div class="card grid">'+c.ids.map((i,n)=>{const col=shown(c,i)?(right(c,i)?"ok":"no"):c.flag[i]?"fl":c.ans[i]?"ans":"";return`<button data-n="${n}" class="${n==c.n?"cur":""} ${col}" aria-label="Question ${n+1}">${n+1}${c.flag[i]?"⚑":""}</button>`}).join("")+"</div>";
+ if(c.done){const t={};c.ids.forEach(i=>{const s=t[B[i].s]||=[0,0];s[1]++;if(right(c,i))s[0]++});
+  const f={All:()=>true,"Wrong Only":i=>c.ans[i]&&!right(c,i),"Correct Only":i=>right(c,i),Flagged:i=>c.flag[i]};
+  const list=c.ids.filter(f[tab]);
+  h+=`<div class="card" id="results"><h2 style="margin:0 0 8px">Results: ${k.r} / ${k.t} (${k.p}%)</h2><p class="card ${k.p>=50?"ok":"no"}"><b>${k.p>=50?"Pass":"Review needed"}</b> (practice pass mark 50%, not official)</p><p>Time spent: ${clock(c.spent)} · Wrong ${k.w} · Skipped ${k.u}</p>`+Object.entries(t).map(([s,[x,y]])=>{const pct=Math.round(x/y*100);return`<div class="bar-wrap"><div class="row" style="justify-content:space-between"><span>${esc(s)}</span><b>${x}/${y} (${pct}%)</b></div><div class="bar-track"><div class="bar-fill ${pct<50?"low":""}" style="width:${pct}%"></div></div></div>`}).join("")+
+  `<p class="row">${Object.keys(f).map(n=>`<button class="tab ${n==tab?"sel":""}" data-tab="${n}">${n} (${c.ids.filter(f[n]).length})</button>`).join("")}</p>`+
+  (list.map(i=>`<div class="card ${right(c,i)?"ok":c.ans[i]?"no":""}" dir="auto"><b>${c.ids.indexOf(i)+1}. ${esc(B[i].q)}</b>${c.flag[i]?" ⚑":""}<br>You: <span dir="auto">${esc(c.ans[i]||"skipped")}</span><br>Answer: <b dir="auto">${esc(B[i].a)}</b><br><span class="m" dir="auto">${esc(B[i].x)}</span></div>`).join("")||'<p class="m">Nothing in this tab.</p>')+
+  `<p class="row">${k.r<k.t?'<button class="p" id="retry">Retry wrong &amp; skipped</button>':""}<button id="exp2">Export backup (JSON)</button></p></div>`}
+ el.innerHTML=h;tick();
+}
+function submit(auto){const c=S.cur;if(!c||c.done)return;const k=stats(c);
+ if(!auto&&!confirm(`Submit now? ${k.u} unanswered.`))return;
+ c.done=true;tab="All";if(c.t0)c.spent=Math.round((Math.min(Date.now(),c.end||Infinity)-c.t0)/1000);
+ S.hist.push({d:new Date().toLocaleString(),r:k.r,t:k.t,m:c.label||c.mode,s:c.spent,ans:c.ans});save();draw();$("results").scrollIntoView({behavior:"smooth"});}
+let ac;
+function beep(good){if(!$("snd").checked)return;try{ac||=new(window.AudioContext||window.webkitAudioContext)();ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=good?880:220;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+.15)}catch(e){}}
+function retry(){const c=S.cur,ids=c.ids.filter(i=>!right(c,i)),opts={};ids.forEach(i=>opts[i]=$("shuf").checked?mix(B[i].o):B[i].o);
+ S.cur={mode:"practice",label:"Retry wrong",ids,opts,n:0,ans:{},flag:{},done:false,show:false,end:0,fb:true,t0:Date.now()};save();draw();scrollTo(0,0)}
+function tick(){const c=S.cur,t=$("timer");if(!c||!t||!c.end||c.done)return;const s=Math.max(0,Math.ceil((c.end-Date.now())/1000));t.textContent=`⏱ ${s/60|0}:${String(s%60).padStart(2,"0")}`;t.className=s<60?"crit":s<300?"warn":"";if(!s)submit(true)}
+setInterval(tick,1000);
+const go=n=>{const c=S.cur;c.n=Math.max(0,Math.min(c.ids.length-1,n));c.show=false;save();draw()};
+const pick=k=>{const c=S.cur,id=c.ids[c.n];if(c.done||!c.opts[id][k]||(fbOn(c)&&(c.ans[id]||c.show)))return;if(c.end&&Date.now()>=c.end)return submit(true);c.ans[id]=c.opts[id][k];save();if(fbOn(c))beep(right(c,id));draw()};
+const flag=()=>{const c=S.cur,i=c.ids[c.n];c.flag[i]=!c.flag[i];save();draw()};
+$("app").onclick=e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;draw()}else if(b.id=="view")$("results").scrollIntoView({behavior:"smooth"});else if(b.id=="retry")retry();else if(b.id=="exp2")$("exp").click();else if(d.k)pick(+d.k);else if(d.go)go(S.cur.n+ +d.go);else if(d.n)go(+d.n);else if(b.id=="flag")flag();else if(b.id=="sub")submit();else if(b.id=="rev"){S.cur.show=!S.cur.show;save();draw()}};
+document.onkeydown=e=>{if(!S.cur||e.ctrlKey||e.metaKey||e.altKey||/INPUT|SELECT/.test(e.target.tagName))return;
+ if(e.key=="ArrowLeft")go(S.cur.n-1);else if(e.key=="ArrowRight")go(S.cur.n+1);else if("1234".includes(e.key))pick(e.key-1);else if(e.key.toLowerCase()=="f")flag()};
+$("subj").onchange=()=>{const el=$("subj"),c=S.cur;el.blur();
+ if(c&&["subject","practice","study"].includes(c.mode)){start(c.mode);if(S.cur===c){el.value=prevSubj;return}}
+ prevSubj=el.value};
+$("cross").onclick=()=>start("cross");$("smock").onclick=()=>start("subject");$("prac").onclick=()=>start("practice");$("study").onclick=()=>start("study");
+$("exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="katsina-cbt-backup.json";a.click()};
+$("imp").onchange=async e=>{try{const d=clean(JSON.parse(await e.target.files[0].text()));if(!d)throw 0;S=d;syncSubj();save();draw();alert("Backup restored.")}catch(x){alert("That is not a valid backup file.")}e.target.value=""};
+$("reset").onclick=()=>{if(confirm("Delete all progress and history?")){S={cur:null,hist:[]};save();draw()}};
+const short=subjects.map(s=>[s,counts[s]]).filter(x=>x[1]<60);
+if(short.length){$("warn").hidden=false;$("warn").innerHTML="<b>Banks below 60:</b><br>"+short.map(([s,n])=>`${esc(s)}: ${n}/60`).join("<br>")}
+syncSubj();draw();
+
+// ---- PWA: Offline/Online badge, Install App button & Service Worker ----
+function updateNet(){
+  const online=navigator.onLine,el=$("net"),tx=$("net-txt");
+  el.classList.toggle("off",!online);
+  tx.textContent=online?"Online":"Offline Ready";
+}
+window.addEventListener("online",updateNet);
+window.addEventListener("offline",updateNet);
+updateNet();
+
+let deferredPrompt=null;
+const installBtn=$("install"),iosTip=$("ios-tip");
+const isStandalone=window.matchMedia("(display-mode: standalone)").matches||window.navigator.standalone===true;
+const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent);
+window.addEventListener("beforeinstallprompt",e=>{
+  e.preventDefault();
+  deferredPrompt=e;
+  if(!isStandalone)installBtn.hidden=false;
+});
+window.addEventListener("appinstalled",()=>{
+  deferredPrompt=null;
+  installBtn.hidden=true;
+  iosTip.hidden=true;
+});
+if(isIos&&!isStandalone){installBtn.hidden=false}
+installBtn.onclick=async()=>{
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{await deferredPrompt.userChoice}catch(e){}
+    deferredPrompt=null;
+    installBtn.hidden=true;
+  }else if(isIos){
+    iosTip.hidden=false;
+  }
+};
+$("ios-close").onclick=()=>{iosTip.hidden=true};
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+</script>
+</body>
+</html>

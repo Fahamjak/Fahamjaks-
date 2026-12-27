@@ -1,0 +1,6 @@
+{
+  "name": "Fahamjaks Katsina Primary CBT",
+  "description": "100% offline JAMB/TSB/SUBEB-style CBT exam practice app for Katsina 1,000 Teachers Primary CBT 2026 with 11 subjects, 968 questions, mock exams, study flashcards, and JSON backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
